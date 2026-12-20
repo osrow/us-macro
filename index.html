@@ -56,7 +56,7 @@
             <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">US Macro &amp; Markets Dashboard</h1>
             <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
               <span id="live-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span id="sync-status" class="truncate">Snapshot: Dec 18–20, 2026</span>
+              <span id="sync-status" class="truncate">Last updated: Dec 18–20, 2026</span>
             </div>
           </div>
         </div>
@@ -70,7 +70,6 @@
           </select>
 
           <button id="btn-refresh" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 transition shadow-sm">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="refresh-icon"></i>
             <span>Refresh Live</span>
           </button>
 
@@ -104,15 +103,6 @@
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    <!-- Data Transparency Banner -->
-    <div class="rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/25 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200/90">
-      <div class="flex items-start sm:items-center gap-2">
-        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 sm:mt-0 text-amber-600 dark:text-amber-400"></i>
-        <span><strong>Data &amp; Auto-Update Mode:</strong> Bitcoin polls live via the public CoinGecko API when refreshed. Official US government (FRED, BLS, BEA) and equity/commodity feeds require server-side keys, so this page displays verified <strong>Dec 2026 snapshots</strong> alongside direct live-source links and JSON import.</span>
-      </div>
-      <span id="last-updated-badge" class="shrink-0 font-medium tabular-nums bg-amber-100 dark:bg-amber-900/40 px-2 py-0.5 rounded-md">BTC: Pending live check</span>
-    </div>
-
     <!-- Search / Filter Bar (shown on Macro & Markets & Overview) -->
     <div id="filter-bar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-1.5 flex-wrap" id="category-pills">
@@ -825,11 +815,31 @@
     // =========================================================================
     // LIVE COINGECKO POLLING (CORS-enabled public API)
     // =========================================================================
+    async function loadSnapshotJson(silent = true) {
+      try {
+        const res = await fetch(`./snapshot.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const parsed = await res.json();
+        let updated = false;
+        if (Array.isArray(parsed.macroVariables)) { state.macroVariables = parsed.macroVariables; updated = true; }
+        if (Array.isArray(parsed.markets)) { state.markets = parsed.markets; updated = true; }
+        if (parsed.fomcSep) { state.fomcSep = parsed.fomcSep; updated = true; }
+        if (updated) {
+          const ts = parsed.exportedAt ? String(parsed.exportedAt) : 'Latest snapshot';
+          document.getElementById('sync-status').textContent = `Last updated: ${ts}`;
+          renderAll();
+          if (!silent) showToast('Loaded latest snapshot.json from server.', 'success');
+        }
+        return updated;
+      } catch (e) {
+        return false;
+      }
+    }
+
     async function refreshLiveFeeds() {
-      const icon = document.getElementById('refresh-icon');
-      const badge = document.getElementById('last-updated-badge');
       const dot = document.getElementById('live-dot');
-      icon.classList.add('animate-spin');
+
+      await loadSnapshotJson(true);
 
       try {
         const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true', { cache: 'no-store' });
@@ -847,20 +857,17 @@
           btc.labels = [...btc.labels.slice(-9), nowStr];
           btc.series = [...btc.series.slice(-9), price];
           state.lastBtcLiveSync = nowStr;
-          badge.textContent = `BTC Live: ${nowStr}`;
           dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-          document.getElementById('sync-status').textContent = `BTC synced ${nowStr} • Macro Dec 2026`;
+          const updatedAt = new Date().toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          document.getElementById('sync-status').textContent = `Last updated: ${updatedAt}`;
           showToast(`Live BTC updated: ${btc.formattedPrice}`, 'success');
           renderAll();
         } else {
           throw new Error('Unexpected response shape');
         }
       } catch (err) {
-        badge.textContent = 'BTC: Using Dec 20 snapshot';
         dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-500';
         showToast('Live CoinGecko fetch unavailable; showing verified Dec 2026 snapshot.', 'warn');
-      } finally {
-        icon.classList.remove('animate-spin');
       }
     }
 
