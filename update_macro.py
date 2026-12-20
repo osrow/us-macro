@@ -65,6 +65,13 @@ if "core_pce" in macro_by_id:
         macro_by_id["core_pce"]["current"] = f"{yoy:.1f}% YoY"
         macro_by_id["core_pce"]["releaseDate"] = dt
 
+if "payrolls" in macro_by_id:
+    obs = fred_latest("PAYEMS", count=2)  # PAYEMS is in thousands
+    if len(obs) >= 2:
+        diff = int(round((float(obs[0]["value"]) - float(obs[1]["value"])) * 1000))
+        macro_by_id["payrolls"]["current"] = f"{diff:+,}"
+        macro_by_id["payrolls"]["releaseDate"] = obs[0]["date"]
+
 if "t10y2y" in macro_by_id:
     res = fred_latest("T10Y2Y", 1)
     if res:
