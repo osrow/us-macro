@@ -86,7 +86,7 @@ yf_map = {
 for mid, (ticker, dollar) in yf_map.items():
     if mid not in mkt_by_id:
         continue
-    hist = yf.Ticker(ticker).history(period="5d", interval="15m")
+    hist = yf.Ticker(ticker).history(period="1mo", interval="1d")
     if hist.empty:
         continue
     closes = hist["Close"].dropna().tolist()
