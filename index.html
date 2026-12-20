@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>US Macro & Markets Command Dashboard</title>
+  <title>US Macro & Markets Command Dashboard — Dec 2026</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -168,6 +168,17 @@
             <a href="https://www.cboe.com/tradable_products/vix/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">CBOE ↗</a>
           </div>
           <div class="relative h-60"><canvas id="chart-overview-vix"></canvas></div>
+        </div>
+
+        <div data-chart-cats="Macro" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 id="overview-dxy-title" class="text-sm font-semibold">US Dollar Index (DXY) — 1 Month</h2>
+              <p id="overview-dxy-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Latest: <strong class="tabular-nums">106.29</strong> (+0.23%) &bull; 2027 Base Case: <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">106.8</strong></p>
+            </div>
+            <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">DXY ↗</a>
+          </div>
+          <div class="relative h-60"><canvas id="chart-overview-dxy"></canvas></div>
         </div>
 
         <div data-chart-cats="Macro,Rates" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
@@ -794,6 +805,26 @@
           color: '#10b981',
           labels: ['Dec 17 (Low)', 'Dec 17 (High)', 'Dec 18 Close'],
           series: [4.71, 4.75, 4.81]
+        },
+        {
+          id: 'dxy',
+          ticker: 'DXY',
+          name: 'US Dollar Index',
+          category: 'Macro',
+          price: 106.29,
+          formattedPrice: '106.29',
+          changePct: 0.23,
+          prevClose: '106.04',
+          range: 'Day: 105.81 – 106.47 (21-mo high)',
+          targetValue: 106.8,
+          targetDisplay: '106.8 (Range 99–110)',
+          targetSource: 'UOB YE 2027 / Cambridge Currencies',
+          targetUrl: 'https://cambridgecurrencies.com/usd-forecast-2027/',
+          sourceUrl: 'https://www.investing.com/indices/usdollar-historical-data',
+          feedType: 'Snapshot · Dec 18',
+          color: '#14b8a6',
+          labels: ['Nov 19', 'Nov 20', 'Nov 23', 'Nov 24', 'Nov 25', 'Nov 26', 'Nov 27', 'Nov 30', 'Dec 01', 'Dec 02', 'Dec 03', 'Dec 04', 'Dec 07', 'Dec 08', 'Dec 09', 'Dec 10', 'Dec 11', 'Dec 14', 'Dec 15', 'Dec 16', 'Dec 17', 'Dec 18'],
+          series: [103.89, 103.81, 104.32, 103.81, 103.67, 103.67, 104.01, 104.39, 104.72, 104.84, 105.04, 104.90, 104.64, 104.74, 104.65, 105.67, 105.51, 105.92, 105.72, 106.62, 106.04, 106.29]
         }
       ],
       fomcSep: {
@@ -950,6 +981,7 @@
       const y10 = state.markets.find(m => m.id === 'us10y');
       const y2 = state.markets.find(m => m.id === 'us2y');
       const payrolls = state.macroVariables.find(v => v.id === 'payrolls');
+      const dxy = state.markets.find(m => m.id === 'dxy');
       const allKpis = [
         // Row 1 under All: SPX, QQQ, VIX, WTI, Gold, Silver
         { label: 'S&P 500 (SPX)', value: spx.formattedPrice, sub: `${spx.changePct >= 0 ? '+' : ''}${spx.changePct}% • Tgt 8,500`, tone: spx.changePct >= 0 ? 'emerald' : 'rose', cats: ['All', 'Equities & Vol'] },
@@ -969,7 +1001,8 @@
         { label: 'Core PCE YoY', value: '3.3%', sub: '2027 SEP: 2.7%', tone: 'rose', cats: ['Macro'] },
         { label: 'Real GDP Q3', value: '+4.3%', sub: '2027 SEP: 2.5%', tone: 'emerald', cats: ['Macro'] },
         { label: 'Unemployment', value: '4.0%', sub: '2027 SEP: 4.2%', tone: 'emerald', cats: ['Macro'] },
-        { label: 'ISM Mfg PMI', value: '55.4%', sub: '11th mo. expansion', tone: 'blue', cats: ['Macro'] }
+        { label: 'ISM Mfg PMI', value: '55.4%', sub: '11th mo. expansion', tone: 'blue', cats: ['Macro'] },
+        { label: 'US Dollar (DXY)', value: dxy ? dxy.formattedPrice : '106.29', sub: dxy ? `${dxy.changePct >= 0 ? '+' : ''}${dxy.changePct}% • Tgt 106.8` : 'Tgt 106.8', tone: 'emerald', cats: ['Macro'] }
       ];
       const kpis = allKpis.filter(k => k.cats.includes(state.selectedCategory));
       document.getElementById('kpi-strip').innerHTML = kpis.map(k => `
@@ -1162,6 +1195,43 @@
               data: vix.series,
               borderColor: '#f43f5e',
               backgroundColor: 'rgba(244, 63, 94, 0.14)',
+              fill: true,
+              tension: 0.3,
+              borderWidth: 2,
+              pointRadius: 1.5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor(), maxTicksLimit: 7, font: { size: 10 } } },
+              y: { grid: { color: gridColor() }, ticks: { color: tickColor(), font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // 2d. DXY 1-Month Chart (Macro filter)
+      destroyChart('ov_dxy');
+      const dxyMkt = state.markets.find(m => m.id === 'dxy');
+      const dxySubEl = document.getElementById('overview-dxy-sub');
+      if (dxyMkt && dxySubEl) {
+        const sign = dxyMkt.changePct > 0 ? '+' : '';
+        dxySubEl.innerHTML = `Latest: <strong class="text-slate-800 dark:text-slate-200 tabular-nums">${dxyMkt.formattedPrice}</strong> (${sign}${dxyMkt.changePct.toFixed(2)}%) &bull; 2027 Target: <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">${dxyMkt.targetDisplay}</strong>`;
+      }
+      const ctxDxy = document.getElementById('chart-overview-dxy');
+      if (ctxDxy && dxyMkt) {
+        state.charts.ov_dxy = new Chart(ctxDxy, {
+          type: 'line',
+          data: {
+            labels: dxyMkt.labels,
+            datasets: [{
+              label: 'DXY',
+              data: dxyMkt.series,
+              borderColor: '#14b8a6',
+              backgroundColor: 'rgba(20, 184, 166, 0.14)',
               fill: true,
               tension: 0.3,
               borderWidth: 2,
