@@ -137,15 +137,15 @@
           <div class="relative h-60"><canvas id="chart-overview-spx"></canvas></div>
         </div>
 
-        <div data-chart-cats="All,Rates" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+        <div data-chart-cats="All,Macro" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
-              <h2 class="text-sm font-semibold">US Treasury 10Y–2Y Spread (T10Y2Y)</h2>
-              <p id="overview-spread-sub" class="text-[11px] text-slate-500 dark:text-slate-400">10Y <strong class="tabular-nums">4.98%</strong> &minus; 2Y <strong class="tabular-nums">4.81%</strong> = <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">+0.17%</strong> (+17 bps)</p>
+              <h2 id="overview-dxy-title" class="text-sm font-semibold">US Dollar Index (DXY) — 1 Month</h2>
+              <p id="overview-dxy-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Latest: <strong class="tabular-nums">106.29</strong> (+0.23%) &bull; 2027 Base Case: <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">106.8</strong></p>
             </div>
-            <a href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">FRED ↗</a>
+            <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">DXY ↗</a>
           </div>
-          <div class="relative h-60"><canvas id="chart-overview-spread"></canvas></div>
+          <div class="relative h-60"><canvas id="chart-overview-dxy"></canvas></div>
         </div>
 
         <div data-chart-cats="All,Crypto" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
@@ -170,15 +170,15 @@
           <div class="relative h-60"><canvas id="chart-overview-vix"></canvas></div>
         </div>
 
-        <div data-chart-cats="Macro" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+        <div data-chart-cats="Macro,Rates" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
-              <h2 id="overview-dxy-title" class="text-sm font-semibold">US Dollar Index (DXY) — 1 Month</h2>
-              <p id="overview-dxy-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Latest: <strong class="tabular-nums">106.29</strong> (+0.23%) &bull; 2027 Base Case: <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">106.8</strong></p>
+              <h2 class="text-sm font-semibold">US Treasury 10Y–2Y Spread (T10Y2Y)</h2>
+              <p id="overview-spread-sub" class="text-[11px] text-slate-500 dark:text-slate-400">10Y <strong class="tabular-nums">4.98%</strong> &minus; 2Y <strong class="tabular-nums">4.81%</strong> = <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">+0.17%</strong> (+17 bps)</p>
             </div>
-            <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">DXY ↗</a>
+            <a href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">FRED ↗</a>
           </div>
-          <div class="relative h-60"><canvas id="chart-overview-dxy"></canvas></div>
+          <div class="relative h-60"><canvas id="chart-overview-spread"></canvas></div>
         </div>
 
         <div data-chart-cats="Macro,Rates" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
