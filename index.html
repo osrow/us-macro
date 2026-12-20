@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Macro & Markets Command Dashboard — Dec 2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            slate: {
+              850: '#151c2c',
+              925: '#0d121d',
+              950: '#090d16'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card-hover { transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-1px); }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- Hidden JSON Import Input -->
+  <input id="json-import-input" type="file" accept=".json,application/json" class="hidden" />
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
+            <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">US Macro &amp; Markets Dashboard</h1>
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span id="live-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="sync-status" class="truncate">Snapshot: Dec 18–20, 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="refresh-interval" aria-label="Auto-refresh interval" class="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 px-2.5 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="0">Auto: Off</option>
+            <option value="60000">Auto: 60s</option>
+            <option value="300000">Auto: 5m</option>
+          </select>
+
+          <button id="btn-refresh" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 transition shadow-sm">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="refresh-icon"></i>
+            <span>Refresh Live</span>
+          </button>
+
+          <button id="btn-import" type="button" title="Import JSON snapshot" class="inline-flex items-center gap-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-2.5 py-1.5 transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Import</span>
+          </button>
+
+          <button id="btn-export" type="button" title="Export JSON snapshot" class="inline-flex items-center gap-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-2.5 py-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Export</span>
+          </button>
+
+          <button id="btn-theme" type="button" aria-label="Toggle theme" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto scrollbar-thin pb-2 -mb-px" aria-label="Dashboard sections">
+        <button data-tab="overview" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white">Overview</button>
+        <button data-tab="macro" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">US Macro Variables (10)</button>
+        <button data-tab="markets" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Markets &amp; Targets (9)</button>
+        <button data-tab="fomc" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">FOMC Projections</button>
+        <button data-tab="sources" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Sources &amp; Auto-Update</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Data Transparency Banner -->
+    <div class="rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/25 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200/90">
+      <div class="flex items-start sm:items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 sm:mt-0 text-amber-600 dark:text-amber-400"></i>
+        <span><strong>Data &amp; Auto-Update Mode:</strong> Bitcoin polls live via the public CoinGecko API when refreshed. Official US government (FRED, BLS, BEA) and equity/commodity feeds require server-side keys, so this page displays verified <strong>Dec 2026 snapshots</strong> alongside direct live-source links and JSON import.</span>
+      </div>
+      <span id="last-updated-badge" class="shrink-0 font-medium tabular-nums bg-amber-100 dark:bg-amber-900/40 px-2 py-0.5 rounded-md">BTC: Pending live check</span>
+    </div>
+
+    <!-- Search / Filter Bar (shown on Macro & Markets & Overview) -->
+    <div id="filter-bar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5 flex-wrap" id="category-pills">
+        <button data-cat="All" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition">All</button>
+        <button data-cat="Macro" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Macro</button>
+        <button data-cat="Equities & Vol" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Equities &amp; Vol</button>
+        <button data-cat="Rates" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Rates &amp; Spreads</button>
+        <button data-cat="Commodities" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Commodities</button>
+        <button data-cat="Crypto" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Crypto</button>
+      </div>
+      <div class="relative w-full sm:w-64">
+        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input id="search-input" type="text" placeholder="Filter indicators or tickers..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="view-overview" class="space-y-6">
+      <!-- Top KPI Strip -->
+      <div id="kpi-strip" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+      <!-- Featured Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold">S&amp;P 500 (SPX) Intraday — Dec 18, 2026</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Close: <strong class="text-slate-800 dark:text-slate-200 tabular-nums">7,301.33</strong> (+1.46%) &bull; 2027 Bank Avg Target: <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">8,500</strong></p>
+            </div>
+            <a href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">FRED ↗</a>
+          </div>
+          <div class="relative h-60"><canvas id="chart-overview-spx"></canvas></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold">US Treasury 10Y–2Y Spread (T10Y2Y)</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Dec 18: 10Y <strong class="tabular-nums">4.98%</strong> &minus; 2Y <strong class="tabular-nums">4.81%</strong> = <strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">+0.17%</strong> (+17 bps)</p>
+            </div>
+            <a href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">FRED ↗</a>
+          </div>
+          <div class="relative h-60"><canvas id="chart-overview-spread"></canvas></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold">FOMC Rate Path &amp; Core PCE (Dec 2026 SEP)</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Median projections: Fed Funds &amp; Core PCE inflation (2026–Longer Run)</p>
+            </div>
+            <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline shrink-0">Fed SEP ↗</a>
+          </div>
+          <div class="relative h-60"><canvas id="chart-overview-fomc"></canvas></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold">2026 Asset Returns vs. 2027 Target Upside (%)</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Implied upside from Dec 2026 prices to credible institutional targets</p>
+            </div>
+            <span class="text-[11px] text-slate-400 shrink-0">Multi-Bank</span>
+          </div>
+          <div class="relative h-60"><canvas id="chart-overview-targets"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Compact Market Watchlist Snapshot -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h2 class="text-sm font-semibold">All 9 Tracked Markets — Quick Snapshot</h2>
+          <button data-goto-tab="markets" class="goto-tab-btn text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">Open Full Charts →</button>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 dark:bg-slate-850 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="px-4 py-2.5">Asset</th>
+                <th class="px-4 py-2.5">Category</th>
+                <th class="px-4 py-2.5 text-right">Current</th>
+                <th class="px-4 py-2.5 text-right">Day Chg</th>
+                <th class="px-4 py-2.5 text-right">2027 Target</th>
+                <th class="px-4 py-2.5">Target Source</th>
+                <th class="px-4 py-2.5">Data Feed</th>
+              </tr>
+            </thead>
+            <tbody id="overview-markets-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: US MACRO VARIABLES -->
+    <section id="view-macro" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">Core US Macroeconomic Variables</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Latest official releases (as of Dec 19, 2026), 2027 projections, and direct public data feeds.</p>
+        </div>
+      </div>
+      <div id="macro-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- CPI Breakdown Chart -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-semibold">November 2026 CPI Breakdown (12-Month % Change, BLS)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Headline CPI 3.7% YoY &bull; Core CPI 2.9% YoY &bull; Energy driven by fuel oil (+51.9%) &amp; gasoline (+22.2%)</p>
+          </div>
+          <a href="https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 dark:text-blue-400 hover:underline">BLS Report ↗</a>
+        </div>
+        <div class="relative h-72"><canvas id="chart-cpi-breakdown"></canvas></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MARKETS & TARGETS -->
+    <section id="view-markets" class="hidden space-y-5">
+      <div>
+        <h2 class="text-lg font-bold tracking-tight">Markets, Commodities, Crypto &amp; Yields</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">SPX, QQQ, VIX, WTI Oil, Gold, Silver, Bitcoin, US 10Y &amp; 2Y Treasury Yields with intraday charts and 2027 targets.</p>
+      </div>
+      <div id="markets-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- TAB 4: FOMC PROJECTIONS -->
+    <section id="view-fomc" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">Federal Reserve Summary of Economic Projections (Dec 9, 2026)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Comparison of December 2026 vs. September 2026 FOMC median projections across 2026–2029 and Longer Run.</p>
+        </div>
+        <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">Official Fed Table ↗</a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <h3 class="text-sm font-semibold mb-1">Federal Funds Rate Median Dot Plot (%)</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Dec 2026 hike lifted target range to 4.00%–4.25%; 2027 median jumped +50 bps to 4.6%.</p>
+          <div class="relative h-64"><canvas id="chart-fomc-ffr"></canvas></div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <h3 class="text-sm font-semibold mb-1">Real GDP Growth Projection (%)</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">2026 median revised up from 2.3% (Sep) to 2.9% (Dec).</p>
+          <div class="relative h-64"><canvas id="chart-fomc-gdp"></canvas></div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <h3 class="text-sm font-semibold mb-1">Core PCE Inflation Projection (%)</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Persistent inflation lifts 2027 median from 2.5% to 2.7%.</p>
+          <div class="relative h-64"><canvas id="chart-fomc-pce"></canvas></div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+          <h3 class="text-sm font-semibold mb-1">Unemployment Rate Projection (%)</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Anchored near 4.1%–4.2% through the longer run.</p>
+          <div class="relative h-64"><canvas id="chart-fomc-unrate"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Full SEP Table -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-semibold">FOMC Median Projections Table (Dec 2026 vs. Sep 2026)</h3>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 dark:bg-slate-850 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+              <tr>
+                <th class="px-4 py-2.5">Variable</th>
+                <th class="px-4 py-2.5 text-right">2026</th>
+                <th class="px-4 py-2.5 text-right">2027</th>
+                <th class="px-4 py-2.5 text-right">2028</th>
+                <th class="px-4 py-2.5 text-right">2029</th>
+                <th class="px-4 py-2.5 text-right">Longer Run</th>
+              </tr>
+            </thead>
+            <tbody id="fomc-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SOURCES & AUTO-UPDATE -->
+    <section id="view-sources" class="hidden space-y-5">
+      <div>
+        <h2 class="text-lg font-bold tracking-tight">Public Data Sources &amp; Auto-Update Blueprint</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Direct official endpoints to automate live data ingestion (via a lightweight backend/cron or local JSON snapshot import).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center gap-2">
+            <i data-lucide="database" class="w-4 h-4 text-blue-500"></i>
+            <h3 class="text-sm font-semibold">Live Client-Side API Integration</h3>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>Bitcoin (BTC/USD)</strong> automatically fetches live spot price and 24-hour change from CoinGecko's CORS-enabled public endpoint (<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]">api.coingecko.com/api/v3/simple/price</code>). Click <strong>Refresh Live</strong> or enable the 60s/5m auto-refresh timer in the top bar.
+          </p>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            To automatically update <strong>FRED, BLS, BEA, and US equity/commodity series</strong> in production, deploy a free Cloudflare Worker or GitHub Action that pulls the official APIs below on a daily/hourly schedule and writes a <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]">snapshot.json</code> file you can import directly here.
+          </p>
+          <div class="flex items-center gap-2 pt-2">
+            <button id="btn-export-2" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 py-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Download Current JSON Template
+            </button>
+            <button id="btn-import-2" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import Updated JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center gap-2">
+            <i data-lucide="terminal" class="w-4 h-4 text-emerald-500"></i>
+            <h3 class="text-sm font-semibold">Key FRED Series IDs for Automation</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">DFEDTARU</span><div class="text-[11px] text-slate-500">Fed Funds Upper Target</div></div>
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">DGS10 / DGS2</span><div class="text-[11px] text-slate-500">10Y &amp; 2Y Treasury Yields</div></div>
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">T10Y2Y</span><div class="text-[11px] text-slate-500">10Y–2Y Yield Curve Spread</div></div>
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">CPIAUCSL</span><div class="text-[11px] text-slate-500">Headline CPI (All Items)</div></div>
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">PCEPILFE</span><div class="text-[11px] text-slate-500">Core PCE Price Index</div></div>
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">UNRATE / PAYEMS</span><div class="text-[11px] text-slate-500">Unemployment &amp; Payrolls</div></div>
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">GDPC1</span><div class="text-[11px] text-slate-500">Real GDP (Quarterly)</div></div>
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800"><span class="font-mono font-semibold text-blue-600 dark:text-blue-400">UMCSENT</span><div class="text-[11px] text-slate-500">UMich Consumer Sentiment</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Directory Table -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-semibold">Official Public Sources &amp; Forecast References</h3>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 dark:bg-slate-850 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+              <tr>
+                <th class="px-4 py-2.5">Variable / Asset</th>
+                <th class="px-4 py-2.5">Primary Release Source</th>
+                <th class="px-4 py-2.5">Forecast / Target Source</th>
+                <th class="px-4 py-2.5">Cadence</th>
+              </tr>
+            </thead>
+            <tbody id="sources-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200 dark:border-slate-800/70 text-[11px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
+    <span>Built for informational tracking only &bull; Not investment advice &bull; Baseline snapshot: Dec 18–20, 2026</span>
+    <span>Note: Referenced X post (ArdalanFJ/2133844320373313567) could not be fetched due to site access limits.</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // GROUNDED DATA MODEL (All figures verified from Dec 2026 tool outputs)
+    // =========================================================================
+    const INITIAL_STATE = {
+      activeTab: 'overview',
+      selectedCategory: 'All',
+      searchQuery: '',
+      lastBtcLiveSync: null,
+      refreshTimer: null,
+      charts: {},
+      macroVariables: [
+        {
+          id: 'fed_funds',
+          name: 'Federal Funds Target Rate',
+          category: 'Macro',
+          current: '4.00%–4.25%',
+          subValue: 'Midpoint 4.125% (+25 bps Dec 9)',
+          target2027: '4.6% (Median SEP)',
+          targetRange: 'Central Tendency: 4.6%–4.9%',
+          longerRun: '3.4%',
+          badge: 'Restrictive / Hiking',
+          badgeTone: 'amber',
+          releaseDate: 'Dec 9, 2026',
+          nextRelease: 'Jan 2027 FOMC',
+          cadence: '8× / year',
+          sourceLabel: 'Federal Reserve / FRED (DFF)',
+          sourceUrl: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm',
+          forecastLabel: 'FOMC SEP Dot Plot',
+          forecastUrl: 'https://fred.stlouisfed.org/blog/2026/12/fomc-summary-of-economic-projections-december-2026',
+          note: 'Unanimous 12–0 hike on Dec 9, 2026. 17 of 18 dots sit at or above 4.625% for year-end 2027.'
+        },
+        {
+          id: 'gdp',
+          name: 'Real GDP Growth (Annualized)',
+          category: 'Macro',
+          current: '+4.3%',
+          subValue: 'Q3 2026 2nd Est. (Q2: +2.2%)',
+          target2027: '2.5% (FOMC SEP)',
+          targetRange: '2026 Full-Yr SEP: 2.9%',
+          longerRun: '2.2%',
+          badge: 'Strong Expansion',
+          badgeTone: 'emerald',
+          releaseDate: 'Nov 25, 2026',
+          nextRelease: 'Dec 23, 2026 (3rd Est.)',
+          cadence: 'Quarterly (Monthly Rev.)',
+          sourceLabel: 'BEA / FRED (GDPC1)',
+          sourceUrl: 'https://www.bea.gov/data/gdp/gross-domestic-product',
+          forecastLabel: 'FOMC SEP',
+          forecastUrl: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm',
+          note: 'Revised up 0.9 pp from advance estimate (+3.4%) on stronger investment and consumer spending.'
+        },
+        {
+          id: 'cpi',
+          name: 'CPI Inflation (Headline & Core)',
+          category: 'Macro',
+          current: '3.7% YoY',
+          subValue: 'Nov 2026 (-0.1% MoM) • Core: 2.9% YoY',
+          target2027: 'Trending down (energy base)',
+          targetRange: 'Core MoM: +0.2% (SA)',
+          longerRun: '2.0% implied goal',
+          badge: 'Sticky / Energy-Led',
+          badgeTone: 'rose',
+          releaseDate: 'Dec 10, 2026',
+          nextRelease: 'Jan 2027 (BLS)',
+          cadence: 'Monthly',
+          sourceLabel: 'BLS / FRED (CPIAUCSL)',
+          sourceUrl: 'https://www.bls.gov/cpi/',
+          forecastLabel: 'BLS CPI Daily',
+          forecastUrl: 'https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm',
+          note: 'Energy +13.9% YoY (Fuel oil +51.9%, Gas +22.2%) and Food +3.4% YoY drove headline elevation.'
+        },
+        {
+          id: 'core_pce',
+          name: 'Core PCE Inflation (Fed Gauge)',
+          category: 'Macro',
+          current: '3.3% YoY',
+          subValue: 'Oct 2026 (+0.3% MoM; Sep: 3.1%)',
+          target2027: '2.7% (FOMC SEP)',
+          targetRange: 'Trading Econ. Model: 2.4%',
+          longerRun: '2.0% Fed Target',
+          badge: 'Above Target',
+          badgeTone: 'rose',
+          releaseDate: 'Nov 25, 2026',
+          nextRelease: 'Dec 23, 2026',
+          cadence: 'Monthly',
+          sourceLabel: 'BEA / FRED (PCEPILFE)',
+          sourceUrl: 'https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy',
+          forecastLabel: 'FOMC SEP / TradingEcon',
+          forecastUrl: 'https://tradingeconomics.com/united-states/core-pce-price-index-annual-change',
+          note: '3-year high; 2027 median projection rose from 2.5% (Sep) to 2.7% (Dec).'
+        },
+        {
+          id: 'unrate',
+          name: 'Unemployment Rate (U-3)',
+          category: 'Macro',
+          current: '4.0%',
+          subValue: 'Nov 2026 (6.9M unemployed)',
+          target2027: '4.2% (FOMC SEP)',
+          targetRange: 'Central Tendency: 4.1%–4.4%',
+          longerRun: '4.2%',
+          badge: 'Resilient Labor',
+          badgeTone: 'emerald',
+          releaseDate: 'Dec 4, 2026',
+          nextRelease: 'Jan 2027 (BLS)',
+          cadence: 'Monthly',
+          sourceLabel: 'BLS / FRED (UNRATE)',
+          sourceUrl: 'https://www.bls.gov/news.release/empsit.nr0.htm',
+          forecastLabel: 'FOMC SEP',
+          forecastUrl: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm',
+          note: 'Lower than 4.5% a year earlier; labor force participation rate steady at 61.8%.'
+        },
+        {
+          id: 'payrolls',
+          name: 'Nonfarm Payrolls (Monthly)',
+          category: 'Macro',
+          current: '-6,000',
+          subValue: 'Nov 2026 (12m avg: +67,000/mo)',
+          target2027: 'Modest net hiring',
+          targetRange: 'Avg Hourly Earnings: +$0.08',
+          longerRun: 'N/A',
+          badge: 'Flat / Cooling',
+          badgeTone: 'blue',
+          releaseDate: 'Dec 4, 2026',
+          nextRelease: 'Jan 2027 (BLS)',
+          cadence: 'Monthly',
+          sourceLabel: 'BLS / FRED (PAYEMS)',
+          sourceUrl: 'https://www.bls.gov/opub/ted/2026/payroll-employment-essentially-unchanged-in-november-2026.htm',
+          forecastLabel: 'BLS Employment Report',
+          forecastUrl: 'https://www.bls.gov/news.release/pdf/empsit.pdf',
+          note: 'Essentially unchanged across major industries; employment-population ratio held at 59.3%.'
+        },
+        {
+          id: 'ism_mfg',
+          name: 'ISM Manufacturing PMI',
+          category: 'Macro',
+          current: '55.4%',
+          subValue: 'Nov 2026 (-0.1 pt vs Oct 55.5%)',
+          target2027: 'Expansionary (>50)',
+          targetRange: 'New Orders: 56.9 • Prices: 70.2',
+          longerRun: '50.0 Neutral',
+          badge: '11th Mo. Expansion',
+          badgeTone: 'emerald',
+          releaseDate: 'Dec 1, 2026',
+          nextRelease: 'Jan 2027 (ISM)',
+          cadence: 'Monthly',
+          sourceLabel: 'ISM Official Report',
+          sourceUrl: 'https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/',
+          forecastLabel: 'TD Economics Analysis',
+          forecastUrl: 'https://economics.td.com/us-ism-manufacturing-index',
+          note: 'Production 54.8, Employment 54.2, Supplier Deliveries 60.2. Input price pressures remain high.'
+        },
+        {
+          id: 'retail_sales',
+          name: 'US Retail & Food Services Sales',
+          category: 'Macro',
+          current: '$748.7B',
+          subValue: 'Nov 2026 (0.0% MoM • +6.2% YoY)',
+          target2027: 'Steady nominal spending',
+          targetRange: 'Ex-Gas: +0.5% MoM (Oct: +0.3%)',
+          longerRun: 'N/A',
+          badge: 'Steady Ex-Gas',
+          badgeTone: 'blue',
+          releaseDate: 'Dec 16, 2026',
+          nextRelease: 'Jan 15, 2027',
+          cadence: 'Monthly',
+          sourceLabel: 'U.S. Census Bureau',
+          sourceUrl: 'https://www.census.gov/retail/sales.html',
+          forecastLabel: 'Census Advance Report',
+          forecastUrl: 'https://www.census.gov/retail/sales.html',
+          note: 'Gas stations fell -5.3% MoM while food services (+0.8%) and grocery (+0.7%) rose.'
+        },
+        {
+          id: 'umich',
+          name: 'UMich Consumer Sentiment',
+          category: 'Macro',
+          current: '56.4',
+          subValue: 'Dec 2026 Final (Nov: 51.5)',
+          target2027: 'Recovering from subdued base',
+          targetRange: '1Y Infl. Exp: 3.5% • 5Y: 3.2%',
+          longerRun: 'N/A',
+          badge: '+9.5% vs Nov',
+          badgeTone: 'blue',
+          releaseDate: 'Dec 18, 2026',
+          nextRelease: 'Jan 2027 (UMich)',
+          cadence: 'Monthly',
+          sourceLabel: 'Univ. of Michigan / FRED',
+          sourceUrl: 'https://www.sca.isr.umich.edu/',
+          forecastLabel: 'Trading Economics',
+          forecastUrl: 'https://tradingeconomics.com/united-states/consumer-confidence/news/611123',
+          note: '2nd consecutive monthly gain; still below Feb 2026 pre-conflict level. Infl. expectations eased.'
+        },
+        {
+          id: 't10y2y',
+          name: '10Y–2Y Treasury Spread',
+          category: 'Rates',
+          current: '+0.17%',
+          subValue: 'Dec 18, 2026 (+17 bps)',
+          target2027: 'Positive / Watch flattening',
+          targetRange: '10Y: 4.98% • 2Y: 4.81%',
+          longerRun: 'Normal positive slope',
+          badge: 'Uninverted',
+          badgeTone: 'emerald',
+          releaseDate: 'Dec 18, 2026',
+          nextRelease: 'Dec 21, 2026 (Daily)',
+          cadence: 'Daily',
+          sourceLabel: 'FRED (T10Y2Y)',
+          sourceUrl: 'https://fred.stlouisfed.org/series/t10y2y',
+          forecastLabel: 'U.S. Dept. of Treasury',
+          forecastUrl: 'https://fred.stlouisfed.org/graph/?id=DGS10,DGS2',
+          note: '5-day path: Dec 14 (+0.14%), Dec 15 (+0.17%), Dec 16 (+0.19%), Dec 17 (+0.18%), Dec 18 (+0.17%).'
+        }
+      ],
+      markets: [
+        {
+          id: 'spx',
+          ticker: 'SPX',
+          name: 'S&P 500 Index',
+          category: 'Equities & Vol',
+          price: 7301.33,
+          formattedPrice: '7,301.33',
+          changePct: 1.46,
+          prevClose: '7,196.60',
+          range: '7,181.06 – 7,317.13',
+          targetValue: 8500,
+          targetDisplay: '8,500',
+          targetSource: 'FT 9-Bank Avg (JPM: 8,600)',
+          targetUrl: 'https://www.nasdaq.com/articles/prediction-sp-500-will-rise-192-2027-according-9-wall-street-banks',
+          sourceUrl: 'https://fred.stlouisfed.org/series/SP500',
+          feedType: 'Snapshot · Dec 18',
+          color: '#3b82f6',
+          labels: ['09:35', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:40'],
+          series: [7190.83, 7212.63, 7248.56, 7278.43, 7293.98, 7306.14, 7312.64, 7289.78, 7295.21, 7300.65, 7294.33, 7306.12, 7298.39, 7304.23, 7301.33]
+        },
+        {
+          id: 'qqq',
+          ticker: 'QQQ',
+          name: 'Invesco QQQ Trust',
+          category: 'Equities & Vol',
+          price: 677.90,
+          formattedPrice: '$677.90',
+          changePct: 1.57,
+          prevClose: '$667.39',
+          range: '52W: $555.60 – $762.86',
+          targetValue: 762.86,
+          targetDisplay: '$762.86 (52W High Ref.)',
+          targetSource: 'No separate bank target; tracks NDX',
+          targetUrl: 'https://www.nasdaq.com/articles/prediction-sp-500-will-rise-192-2027-according-9-wall-street-banks',
+          sourceUrl: 'https://www.google.com/finance/quote/QQQ:NASDAQ',
+          feedType: 'Snapshot · Dec 18',
+          color: '#8b5cf6',
+          labels: ['09:30', '10:00', '10:30', '11:00', '11:35', '12:00', '12:30', '13:05', '13:30', '14:00', '14:35', '15:00', '15:30', '16:00', '19:59 AH'],
+          series: [664.86, 666.26, 669.48, 672.16, 674.33, 675.56, 676.41, 674.91, 675.96, 676.74, 675.96, 677.04, 676.09, 677.90, 679.26]
+        },
+        {
+          id: 'vix',
+          ticker: 'VIX',
+          name: 'CBOE Volatility Index',
+          category: 'Equities & Vol',
+          price: 17.39,
+          formattedPrice: '17.39',
+          changePct: -14.67,
+          prevClose: '20.38',
+          range: '17.15 – 21.19 (VIZ26: 24.58)',
+          targetValue: null,
+          targetDisplay: 'Mean-Reversion ~15–20',
+          targetSource: 'Historical regime norm (Spot vs Fut)',
+          targetUrl: 'https://www.barchart.com/futures/quotes/VIZ26',
+          sourceUrl: 'https://www.cboe.com/tradable_products/vix/',
+          feedType: 'Snapshot · Dec 18',
+          color: '#f43f5e',
+          labels: ['08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:16'],
+          series: [20.19, 19.62, 18.92, 18.46, 18.08, 18.05, 17.90, 18.29, 18.10, 17.83, 17.76, 17.30, 17.54, 17.22, 17.39]
+        },
+        {
+          id: 'oil',
+          ticker: 'WTI',
+          name: 'Crude Oil Futures (CLW00)',
+          category: 'Commodities',
+          price: 81.05,
+          formattedPrice: '$81.05',
+          changePct: 0.45,
+          prevClose: '$80.69',
+          range: 'Day: $79.93 – $81.23',
+          targetValue: 75.00,
+          targetDisplay: '$75.00 / bbl',
+          targetSource: 'J.P. Morgan Wealth Mgmt (YE 2027)',
+          targetUrl: 'https://www.chase.com/personal/investments/learning-and-insights/article/stock-market-forecast-2027-sp-500-25-percent-gain',
+          sourceUrl: 'https://www.eia.gov/outlooks/steo/',
+          feedType: 'Snapshot · Dec 18',
+          color: '#f59e0b',
+          labels: ['00:05', '02:05', '04:05', '06:05', '08:05', '09:05', '10:05', '11:05', '12:05', '13:05', '14:05', '15:05', '16:05', '17:05', '23:58'],
+          series: [80.56, 80.68, 80.07, 79.93, 80.37, 81.09, 81.12, 81.23, 80.85, 81.23, 80.84, 80.73, 80.97, 81.05, 81.05]
+        },
+        {
+          id: 'gold',
+          ticker: 'GOLD',
+          name: 'Gold Futures (GCW00)',
+          category: 'Commodities',
+          price: 3675.10,
+          formattedPrice: '$3,675.10',
+          changePct: -0.08,
+          prevClose: '$3,677.90',
+          range: '2026 Peak: $5,318.40 (Jan 29)',
+          targetValue: 4500,
+          targetDisplay: '$4,500 / oz',
+          targetSource: 'J.P. Morgan (Q4 2027)',
+          targetUrl: 'https://beincrypto.com/jpmorgan-2027-outlook-gold-bitcoin/',
+          sourceUrl: 'https://www.globalinvestments.net/articles/gold-silver-bitcoin-2026-year-to-date-performance',
+          feedType: 'Snapshot · Dec 18',
+          color: '#eab308',
+          labels: ['00:05', '02:05', '04:05', '06:05', '08:05', '09:05', '10:05', '11:05', '12:05', '13:05', '14:05', '15:05', '16:05', '17:05', '23:58'],
+          series: [3689.2, 3687.7, 3673.3, 3671.4, 3674.7, 3654.6, 3646.0, 3655.5, 3666.2, 3679.8, 3673.8, 3670.0, 3669.4, 3675.1, 3675.1]
+        },
+        {
+          id: 'silver',
+          ticker: 'SILVER',
+          name: 'Silver Futures (SIW00)',
+          category: 'Commodities',
+          price: 43.14,
+          formattedPrice: '$43.14',
+          changePct: 0.00,
+          prevClose: '$43.139',
+          range: '2026 Peak: $115.08 (Jan 26)',
+          targetValue: 60.00,
+          targetDisplay: '~$60 / oz (Implied*)',
+          targetSource: 'JPM 2027 Gold/Silver ratio ~75',
+          targetUrl: 'https://www.jpmorgan.com/insights/global-research/commodities/silver-prices',
+          sourceUrl: 'https://www.globalinvestments.net/articles/gold-silver-bitcoin-2026-year-to-date-performance',
+          feedType: 'Snapshot · Dec 18',
+          color: '#94a3b8',
+          labels: ['00:05', '02:05', '04:05', '06:05', '08:05', '09:05', '10:05', '11:05', '12:05', '13:05', '14:05', '15:05', '16:05', '17:05', '23:58'],
+          series: [42.865, 42.875, 42.725, 42.80, 42.835, 42.425, 42.43, 42.60, 42.955, 43.27, 43.085, 43.015, 42.935, 43.105, 43.14]
+        },
+        {
+          id: 'btc',
+          ticker: 'BTC',
+          name: 'Bitcoin (BTC / USD)',
+          category: 'Crypto',
+          price: 46978.86,
+          formattedPrice: '$46,978.86',
+          changePct: -0.14,
+          prevClose: '$47,045.30',
+          range: '2026 Peak: $96,929.33 (Jan 14)',
+          targetValue: 100000,
+          targetDisplay: '$100,000',
+          targetSource: 'Standard Chartered (YE 2027)',
+          targetUrl: 'https://beincrypto.com/jpmorgan-2027-outlook-gold-bitcoin/',
+          sourceUrl: 'https://www.coingecko.com/en/coins/bitcoin',
+          feedType: 'Live API (CoinGecko)',
+          color: '#f97316',
+          labels: ['00:00', '00:05', '00:10', '00:15', '00:20', '00:25', '00:30', '00:35', '00:40', '00:41'],
+          series: [47045.30, 46874.06, 46900.40, 46900.32, 46843.55, 46866.64, 46876.90, 46945.36, 46932.82, 46978.86]
+        },
+        {
+          id: 'us10y',
+          ticker: 'US10Y',
+          name: 'US 10-Year Treasury Yield',
+          category: 'Rates',
+          price: 4.98,
+          formattedPrice: '4.98%',
+          changePct: 0.00,
+          prevClose: '4.93% (Dec 10)',
+          range: 'Dec 18 Spread vs 2Y: +17 bps',
+          targetValue: null,
+          targetDisplay: 'Watch 4.75%–5.10% band',
+          targetSource: 'Prediction markets / Fed path',
+          targetUrl: 'https://fred.stlouisfed.org/series/DGS10',
+          sourceUrl: 'https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/',
+          feedType: 'Snapshot · Dec 18',
+          color: '#06b6d4',
+          labels: ['Dec 7', 'Dec 9', 'Dec 17', 'Dec 18'],
+          series: [5.01, 4.931, 4.95, 4.98]
+        },
+        {
+          id: 'us2y',
+          ticker: 'US2Y',
+          name: 'US 2-Year Treasury Yield',
+          category: 'Rates',
+          price: 4.81,
+          formattedPrice: '4.81%',
+          changePct: 0.00,
+          prevClose: '4.75% (Dec 17)',
+          range: 'Spread vs Fed Midpoint: +68.5 bps',
+          targetValue: null,
+          targetDisplay: 'Tracks 2027 SEP (~4.6%)',
+          targetSource: 'FOMC 2027 Dot Plot anchor',
+          targetUrl: 'https://fred.stlouisfed.org/series/DGS2',
+          sourceUrl: 'https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/',
+          feedType: 'Snapshot · Dec 18',
+          color: '#10b981',
+          labels: ['Dec 17 (Low)', 'Dec 17 (High)', 'Dec 18 Close'],
+          series: [4.71, 4.75, 4.81]
+        }
+      ],
+      fomcSep: {
+        labels: ['2026', '2027', '2028', '2029', 'Longer Run'],
+        fedFunds: { dec: [4.1, 4.6, 4.1, 3.6, 3.4], sep: [4.1, 4.1, 3.9, 3.6, 3.2] },
+        gdp: { dec: [2.9, 2.5, 2.2, 2.3, 2.2], sep: [2.3, 2.4, 2.2, 2.1, 2.0] },
+        corePce: { dec: [3.3, 2.7, 2.3, 2.0, null], sep: [3.4, 2.5, 2.2, 2.0, null] },
+        pce: { dec: [3.7, 2.4, 2.2, 2.0, 2.0], sep: [3.7, 2.3, 2.1, 2.0, 2.0] },
+        unrate: { dec: [4.1, 4.2, 4.2, 4.2, 4.2], sep: [4.1, 4.1, 4.1, 4.1, 4.2] }
+      },
+      cpiBreakdown: {
+        labels: ['All Items', 'Core CPI', 'Energy', 'Food', 'Food Away', 'Food at Home', 'Electricity', 'Nat Gas', 'OER (Rent)', 'Medical Svc', 'Transp. Svc'],
+        values: [3.7, 2.9, 13.9, 3.4, 3.9, 3.1, 3.7, 3.5, 3.5, 5.7, 4.3]
+      }
+    };
+
+    const state = JSON.parse(JSON.stringify(INITIAL_STATE));
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function isDark() {
+      return document.documentElement.classList.contains('dark');
+    }
+    function gridColor() {
+      return isDark() ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.08)';
+    }
+    function tickColor() {
+      return isDark() ? '#94a3b8' : '#64748b';
+    }
+    function showToast(msg, tone = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        warn: 'bg-amber-700 text-white border-amber-600',
+        error: 'bg-rose-700 text-white border-rose-600'
+      };
+      el.className = `px-3.5 py-2.5 rounded-xl border text-xs shadow-xl flex items-center gap-2 transition-all duration-300 ${colors[tone] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3500);
+    }
+
+    function destroyChart(key) {
+      if (state.charts[key]) {
+        state.charts[key].destroy();
+        delete state.charts[key];
+      }
+    }
+
+    function badgeClasses(tone) {
+      const map = {
+        emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60',
+        amber: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/60',
+        rose: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800/60',
+        blue: 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800/60'
+      };
+      return map[tone] || map.blue;
+    }
+
+    // =========================================================================
+    // LIVE COINGECKO POLLING (CORS-enabled public API)
+    // =========================================================================
+    async function refreshLiveFeeds() {
+      const icon = document.getElementById('refresh-icon');
+      const badge = document.getElementById('last-updated-badge');
+      const dot = document.getElementById('live-dot');
+      icon.classList.add('animate-spin');
+
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.bitcoin && typeof data.bitcoin.usd === 'number') {
+          const btc = state.markets.find(m => m.id === 'btc');
+          const price = data.bitcoin.usd;
+          const chg = typeof data.bitcoin.usd_24h_change === 'number' ? data.bitcoin.usd_24h_change : btc.changePct;
+          btc.price = price;
+          btc.formattedPrice = '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          btc.changePct = Number(chg.toFixed(2));
+          btc.feedType = 'Live API · Synced';
+          const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          btc.labels = [...btc.labels.slice(-9), nowStr];
+          btc.series = [...btc.series.slice(-9), price];
+          state.lastBtcLiveSync = nowStr;
+          badge.textContent = `BTC Live: ${nowStr}`;
+          dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+          document.getElementById('sync-status').textContent = `BTC synced ${nowStr} • Macro Dec 2026`;
+          showToast(`Live BTC updated: ${btc.formattedPrice}`, 'success');
+          renderAll();
+        } else {
+          throw new Error('Unexpected response shape');
+        }
+      } catch (err) {
+        badge.textContent = 'BTC: Using Dec 20 snapshot';
+        dot.className = 'inline-block w-2 h-2 rounded-full bg-amber-500';
+        showToast('Live CoinGecko fetch unavailable; showing verified Dec 2026 snapshot.', 'warn');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function matchesFilter(item) {
+      const catMatch = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return catMatch;
+      const hay = `${item.name} ${item.ticker || ''} ${item.category} ${item.sourceLabel || ''}`.toLowerCase();
+      return catMatch && hay.includes(q);
+    }
+
+    function renderKpiStrip() {
+      const btc = state.markets.find(m => m.id === 'btc');
+      const spx = state.markets.find(m => m.id === 'spx');
+      const kpis = [
+        { label: 'Fed Funds Rate', value: '4.00–4.25%', sub: '2027 SEP: 4.6%', tone: 'amber' },
+        { label: 'US 10Y Yield', value: '4.98%', sub: 'Dec 18 close', tone: 'blue' },
+        { label: 'US 2Y Yield', value: '4.81%', sub: 'Spread: +17 bps', tone: 'emerald' },
+        { label: 'Headline CPI', value: '3.7% YoY', sub: 'Core: 2.9% YoY', tone: 'rose' },
+        { label: 'S&P 500 (SPX)', value: spx.formattedPrice, sub: '+1.46% • Tgt 8,500', tone: 'emerald' },
+        { label: 'Bitcoin (BTC)', value: btc.formattedPrice, sub: `${btc.changePct >= 0 ? '+' : ''}${btc.changePct}% • Tgt $100k`, tone: btc.changePct >= 0 ? 'emerald' : 'rose' }
+      ];
+      document.getElementById('kpi-strip').innerHTML = kpis.map(k => `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5 shadow-sm">
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${k.label}</div>
+          <div class="text-lg font-bold tracking-tight tabular-nums mt-1">${k.value}</div>
+          <div class="text-[10px] font-medium mt-0.5 ${k.tone === 'emerald' ? 'text-emerald-600 dark:text-emerald-400' : k.tone === 'rose' ? 'text-rose-600 dark:text-rose-400' : k.tone === 'amber' ? 'text-amber-600 dark:text-amber-400' : 'text-blue-600 dark:text-blue-400'}">${k.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderOverviewMarketsTable() {
+      const tbody = document.getElementById('overview-markets-tbody');
+      const rows = state.markets.filter(matchesFilter);
+      tbody.innerHTML = rows.length ? rows.map(m => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70 transition">
+          <td class="px-4 py-2.5 font-semibold"><a href="${m.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500">${m.ticker}</a> <span class="font-normal text-slate-500 dark:text-slate-400 hidden sm:inline">${m.name}</span></td>
+          <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${m.category}</td>
+          <td class="px-4 py-2.5 text-right font-semibold tabular-nums">${m.formattedPrice}</td>
+          <td class="px-4 py-2.5 text-right font-medium tabular-nums ${m.changePct > 0 ? 'text-emerald-600 dark:text-emerald-400' : m.changePct < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">${m.changePct > 0 ? '+' : ''}${m.changePct.toFixed(2)}%</td>
+          <td class="px-4 py-2.5 text-right font-semibold tabular-nums text-blue-600 dark:text-blue-400">${m.targetDisplay}</td>
+          <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${m.targetSource}</td>
+          <td class="px-4 py-2.5"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium ${m.id === 'btc' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">${m.feedType}</span></td>
+        </tr>
+      `).join('') : `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">No matching assets for current filter.</td></tr>`;
+    }
+
+    function renderOverviewCharts() {
+      // 1. SPX Intraday
+      destroyChart('ov_spx');
+      const spx = state.markets.find(m => m.id === 'spx');
+      const ctxSpx = document.getElementById('chart-overview-spx');
+      if (ctxSpx) {
+        state.charts.ov_spx = new Chart(ctxSpx, {
+          type: 'line',
+          data: {
+            labels: spx.labels,
+            datasets: [{
+              label: 'SPX',
+              data: spx.series,
+              borderColor: '#3b82f6',
+              backgroundColor: 'rgba(59, 130, 246, 0.14)',
+              fill: true,
+              tension: 0.3,
+              borderWidth: 2,
+              pointRadius: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor(), maxTicksLimit: 7, font: { size: 10 } } },
+              y: { grid: { color: gridColor() }, ticks: { color: tickColor(), font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // 2. 10Y-2Y Spread
+      destroyChart('ov_spread');
+      const ctxSpread = document.getElementById('chart-overview-spread');
+      if (ctxSpread) {
+        state.charts.ov_spread = new Chart(ctxSpread, {
+          type: 'bar',
+          data: {
+            labels: ['Dec 14', 'Dec 15', 'Dec 16', 'Dec 17', 'Dec 18'],
+            datasets: [{
+              label: 'T10Y2Y Spread (%)',
+              data: [0.14, 0.17, 0.19, 0.18, 0.17],
+              backgroundColor: 'rgba(16, 185, 129, 0.7)',
+              borderColor: '#10b981',
+              borderWidth: 1,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor(), font: { size: 11 } } },
+              y: { beginAtZero: true, max: 0.25, grid: { color: gridColor() }, ticks: { color: tickColor(), callback: v => v.toFixed(2) + '%', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // 3. FOMC Rate & Core PCE
+      destroyChart('ov_fomc');
+      const ctxFomc = document.getElementById('chart-overview-fomc');
+      if (ctxFomc) {
+        state.charts.ov_fomc = new Chart(ctxFomc, {
+          type: 'line',
+          data: {
+            labels: state.fomcSep.labels,
+            datasets: [
+              { label: 'Fed Funds (Dec SEP)', data: state.fomcSep.fedFunds.dec, borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0.25, borderWidth: 2.5, pointRadius: 4 },
+              { label: 'Core PCE (Dec SEP)', data: state.fomcSep.corePce.dec, borderColor: '#f43f5e', backgroundColor: '#f43f5e', tension: 0.25, borderWidth: 2.5, pointRadius: 4 },
+              { label: 'Real GDP (Dec SEP)', data: state.fomcSep.gdp.dec, borderColor: '#3b82f6', backgroundColor: '#3b82f6', tension: 0.25, borderWidth: 2, borderDash: [4, 4], pointRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: tickColor(), boxWidth: 10, font: { size: 10 } } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor(), font: { size: 10 } } },
+              y: { grid: { color: gridColor() }, ticks: { color: tickColor(), callback: v => v + '%', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // 4. Implied 2027 Upside %
+      destroyChart('ov_targets');
+      const ctxTargets = document.getElementById('chart-overview-targets');
+      if (ctxTargets) {
+        const upsideAssets = state.markets.filter(m => ['spx', 'oil', 'gold', 'silver', 'btc'].includes(m.id));
+        const upsides = upsideAssets.map(m => Number((((m.targetValue - m.price) / m.price) * 100).toFixed(1)));
+        state.charts.ov_targets = new Chart(ctxTargets, {
+          type: 'bar',
+          data: {
+            labels: upsideAssets.map(m => m.ticker),
+            datasets: [{
+              label: 'Implied 2027 Change (%)',
+              data: upsides,
+              backgroundColor: upsides.map(v => v >= 0 ? 'rgba(59, 130, 246, 0.78)' : 'rgba(244, 63, 94, 0.78)'),
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor(), font: { size: 11 } } },
+              y: { grid: { color: gridColor() }, ticks: { color: tickColor(), callback: v => v + '%', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderMacroCards() {
+      const grid = document.getElementById('macro-cards-grid');
+      const items = state.macroVariables.filter(matchesFilter);
+      grid.innerHTML = items.length ? items.map(v => `
+        <div class="card-hover rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold tracking-tight">${v.name}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Released ${v.releaseDate} &bull; Next: ${v.nextRelease}</p>
+              </div>
+              <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeClasses(v.badgeTone)}">${v.badge}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-850/90 border border-slate-200/60 dark:border-slate-800">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Current</div>
+                <div class="text-lg font-bold tabular-nums">${v.current}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${v.subValue}</div>
+              </div>
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">2027 Predicted</div>
+                <div class="text-base font-bold text-blue-600 dark:text-blue-400 tabular-nums">${v.target2027}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${v.targetRange}</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${v.note}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+            <a href="${v.sourceUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">${v.sourceLabel} ↗</a>
+            <a href="${v.forecastUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-500 dark:text-slate-400 hover:text-blue-500 hover:underline">Forecast: ${v.forecastLabel} ↗</a>
+          </div>
+        </div>
+      `).join('') : `<div class="col-span-full text-center py-8 text-sm text-slate-500">No macro variables match this filter.</div>`;
+
+      // CPI Breakdown Chart
+      destroyChart('cpi_breakdown');
+      const ctx = document.getElementById('chart-cpi-breakdown');
+      if (ctx) {
+        state.charts.cpi_breakdown = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: state.cpiBreakdown.labels,
+            datasets: [{
+              label: '12-Month % Change (Nov 2026)',
+              data: state.cpiBreakdown.values,
+              backgroundColor: state.cpiBreakdown.values.map(v => v >= 5 ? 'rgba(244, 63, 94, 0.8)' : v >= 3.5 ? 'rgba(245, 158, 11, 0.8)' : 'rgba(59, 130, 246, 0.8)'),
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: gridColor() }, ticks: { color: tickColor(), callback: v => v + '%', font: { size: 10 } } },
+              y: { grid: { display: false }, ticks: { color: tickColor(), font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderMarketsCards() {
+      const grid = document.getElementById('markets-cards-grid');
+      const items = state.markets.filter(matchesFilter);
+      // Destroy old mini charts
+      state.markets.forEach(m => destroyChart('mkt_' + m.id));
+
+      grid.innerHTML = items.length ? items.map(m => {
+        const implied = m.targetValue ? (((m.targetValue - m.price) / m.price) * 100).toFixed(1) : null;
+        return `
+          <div class="card-hover rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold">${m.ticker}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${m.category}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${m.name}</p>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-bold tabular-nums">${m.formattedPrice}</div>
+                <div class="text-[11px] font-semibold tabular-nums ${m.changePct > 0 ? 'text-emerald-600 dark:text-emerald-400' : m.changePct < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400'}">${m.changePct > 0 ? '+' : ''}${m.changePct.toFixed(2)}%</div>
+              </div>
+            </div>
+
+            <div class="relative h-40"><canvas id="chart-mkt-${m.id}"></canvas></div>
+
+            <div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 text-[11px]">
+              <div>
+                <div class="text-[10px] uppercase text-slate-500 dark:text-slate-400">Range / Prev</div>
+                <div class="font-medium truncate" title="${m.range}">${m.range}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] uppercase text-slate-500 dark:text-slate-400">2027 Target</div>
+                <div class="font-bold text-blue-600 dark:text-blue-400">${m.targetDisplay} ${implied !== null ? `<span class="text-[10px] font-medium ${Number(implied) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">(${Number(implied) >= 0 ? '+' : ''}${implied}%)</span>` : ''}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-2">
+              <a href="${m.targetUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500 hover:underline truncate max-w-[65%]">Target: ${m.targetSource} ↗</a>
+              <a href="${m.sourceUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-600 dark:text-blue-400 hover:underline shrink-0">Live Feed ↗</a>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="col-span-full text-center py-8 text-sm text-slate-500">No market instruments match this filter.</div>`;
+
+      items.forEach(m => {
+        const canvas = document.getElementById('chart-mkt-' + m.id);
+        if (!canvas) return;
+        state.charts['mkt_' + m.id] = new Chart(canvas, {
+          type: 'line',
+          data: {
+            labels: m.labels,
+            datasets: [{
+              label: m.ticker,
+              data: m.series,
+              borderColor: m.color,
+              backgroundColor: m.color + '22',
+              fill: true,
+              tension: 0.3,
+              borderWidth: 2,
+              pointRadius: m.series.length <= 5 ? 3 : 1.5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor(), maxTicksLimit: 5, font: { size: 9 } } },
+              y: { grid: { color: gridColor() }, ticks: { color: tickColor(), maxTicksLimit: 4, font: { size: 9 } } }
+            }
+          }
+        });
+      });
+    }
+
+    function renderFomcCharts() {
+      const configs = [
+        { id: 'chart-fomc-ffr', key: 'fomc_ffr', dec: state.fomcSep.fedFunds.dec, sep: state.fomcSep.fedFunds.sep, color: '#f59e0b' },
+        { id: 'chart-fomc-gdp', key: 'fomc_gdp', dec: state.fomcSep.gdp.dec, sep: state.fomcSep.gdp.sep, color: '#3b82f6' },
+        { id: 'chart-fomc-pce', key: 'fomc_pce', dec: state.fomcSep.corePce.dec, sep: state.fomcSep.corePce.sep, color: '#f43f5e' },
+        { id: 'chart-fomc-unrate', key: 'fomc_unrate', dec: state.fomcSep.unrate.dec, sep: state.fomcSep.unrate.sep, color: '#10b981' }
+      ];
+      configs.forEach(c => {
+        destroyChart(c.key);
+        const ctx = document.getElementById(c.id);
+        if (!ctx) return;
+        state.charts[c.key] = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: state.fomcSep.labels,
+            datasets: [
+              { label: 'Dec 2026 SEP', data: c.dec, backgroundColor: c.color, borderRadius: 5 },
+              { label: 'Sep 2026 SEP', data: c.sep, backgroundColor: isDark() ? 'rgba(148,163,184,0.35)' : 'rgba(100,116,139,0.35)', borderRadius: 5 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: tickColor(), boxWidth: 10, font: { size: 10 } } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor(), font: { size: 11 } } },
+              y: { beginAtZero: true, grid: { color: gridColor() }, ticks: { color: tickColor(), callback: v => v + '%', font: { size: 10 } } }
+            }
+          }
+        });
+      });
+
+      const tbody = document.getElementById('fomc-table-body');
+      const rows = [
+        { name: 'Real GDP Growth', vals: state.fomcSep.gdp.dec, prev: state.fomcSep.gdp.sep },
+        { name: 'Unemployment Rate', vals: state.fomcSep.unrate.dec, prev: state.fomcSep.unrate.sep },
+        { name: 'PCE Inflation', vals: state.fomcSep.pce.dec, prev: state.fomcSep.pce.sep },
+        { name: 'Core PCE Inflation', vals: state.fomcSep.corePce.dec, prev: state.fomcSep.corePce.sep },
+        { name: 'Federal Funds Rate (Path)', vals: state.fomcSep.fedFunds.dec, prev: state.fomcSep.fedFunds.sep }
+      ];
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70">
+          <td class="px-4 py-2.5 font-semibold">${r.name}<div class="text-[10px] font-normal text-slate-400">Sep 2026 projection</div></td>
+          ${r.vals.map((v, i) => `
+            <td class="px-4 py-2.5 text-right font-semibold">${v !== null ? v.toFixed(1) + '%' : '—'}<div class="text-[10px] font-normal text-slate-400">${r.prev[i] !== null ? r.prev[i].toFixed(1) + '%' : '—'}</div></td>
+          `).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function renderSourcesTable() {
+      const tbody = document.getElementById('sources-table-body');
+      const macroRows = state.macroVariables.map(v => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70">
+          <td class="px-4 py-2.5 font-semibold">${v.name}</td>
+          <td class="px-4 py-2.5"><a href="${v.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">${v.sourceLabel} ↗</a></td>
+          <td class="px-4 py-2.5"><a href="${v.forecastUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500 hover:underline">${v.forecastLabel} ↗</a></td>
+          <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${v.cadence}</td>
+        </tr>
+      `);
+      const mktRows = state.markets.map(m => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70">
+          <td class="px-4 py-2.5 font-semibold">${m.ticker} — ${m.name}</td>
+          <td class="px-4 py-2.5"><a href="${m.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">${m.feedType} ↗</a></td>
+          <td class="px-4 py-2.5"><a href="${m.targetUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500 hover:underline">${m.targetSource} ↗</a></td>
+          <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${m.id === 'btc' ? 'Real-time (24/7)' : 'Daily / Intraday'}</td>
+        </tr>
+      `);
+      tbody.innerHTML = [...macroRows, ...mktRows].join('');
+    }
+
+    function renderAll() {
+      renderKpiStrip();
+      renderOverviewMarketsTable();
+      if (state.activeTab === 'overview') renderOverviewCharts();
+      if (state.activeTab === 'macro') renderMacroCards();
+      if (state.activeTab === 'markets') renderMarketsCards();
+      if (state.activeTab === 'fomc') renderFomcCharts();
+      if (state.activeTab === 'sources') renderSourcesTable();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // TAB & INTERACTIVITY HANDLERS
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      ['overview', 'macro', 'markets', 'fomc', 'sources'].forEach(id => {
+        document.getElementById('view-' + id).classList.toggle('hidden', id !== tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white'
+          : 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+      });
+      document.getElementById('filter-bar').classList.toggle('hidden', tabId === 'fomc' || tabId === 'sources');
+      renderAll();
+    }
+
+    function exportSnapshot() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        macroVariables: state.macroVariables,
+        markets: state.markets,
+        fomcSep: state.fomcSep
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'us_macro_markets_snapshot.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported snapshot JSON template.', 'success');
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (Array.isArray(parsed.macroVariables)) state.macroVariables = parsed.macroVariables;
+          if (Array.isArray(parsed.markets)) state.markets = parsed.markets;
+          if (parsed.fomcSep) state.fomcSep = parsed.fomcSep;
+          showToast('Snapshot JSON imported successfully.', 'success');
+          renderAll();
+        } catch (e) {
+          showToast('Invalid JSON file. Could not import snapshot.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load saved theme preference
+      try {
+        const savedTheme = localStorage.getItem('macro_dash_theme');
+        if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+
+      // Tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('.goto-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab));
+      });
+
+      // Category pills
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            const active = b.dataset.cat === state.selectedCategory;
+            b.className = active
+              ? 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition'
+              : 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition';
+          });
+          renderAll();
+        });
+      });
+
+      // Search input
+      document.getElementById('search-input').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderAll();
+      });
+
+      // Refresh & Auto-refresh
+      document.getElementById('btn-refresh').addEventListener('click', refreshLiveFeeds);
+      document.getElementById('refresh-interval').addEventListener('change', e => {
+        if (state.refreshTimer) {
+          clearInterval(state.refreshTimer);
+          state.refreshTimer = null;
+        }
+        const ms = Number(e.target.value);
+        if (ms > 0) {
+          state.refreshTimer = setInterval(refreshLiveFeeds, ms);
+          showToast(`Auto-refresh enabled (${ms / 1000}s interval for live feeds).`, 'info');
+        } else {
+          showToast('Auto-refresh turned off.', 'info');
+        }
+      });
+
+      // Import / Export
+      const fileInput = document.getElementById('json-import-input');
+      document.getElementById('btn-import').addEventListener('click', () => fileInput.click());
+      document.getElementById('btn-import-2').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', e => { handleImportFile(e.target.files[0]); e.target.value = ''; });
+      document.getElementById('btn-export').addEventListener('click', exportSnapshot);
+      document.getElementById('btn-export-2').addEventListener('click', exportSnapshot);
+
+      // Theme toggle
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('macro_dash_theme', isDark() ? 'dark' : 'light');
+        } catch (e) {}
+        renderAll();
+      });
+
+      // Initial render + immediate non-blocking live BTC fetch
+      renderAll();
+      refreshLiveFeeds();
+    });
+  </script>
+</body>
+</html>
