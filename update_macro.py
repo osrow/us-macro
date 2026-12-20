@@ -88,6 +88,7 @@ yf_map = {
     "oil": ("CL=F", True),
     "gold": ("GC=F", True),
     "silver": ("SI=F", True),
+    "dxy": ("DX-Y.NYB", False),
 }
 
 for mid, (ticker, dollar) in yf_map.items():
