@@ -1,3 +1,0 @@
-env:
-  FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-  MARKET_API_KEY: ${{ secrets.MARKET_API_KEY }}
