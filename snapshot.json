@@ -634,6 +634,26 @@
       ]
     },
     {
+      "id": "dxy",
+      "ticker": "DXY",
+      "name": "US Dollar Index",
+      "category": "Macro",
+      "price": 106.29,
+      "formattedPrice": "106.29",
+      "changePct": 0.23,
+      "prevClose": "106.04",
+      "range": "Day: 105.81 – 106.47 (21-mo high)",
+      "targetValue": 106.8,
+      "targetDisplay": "106.8 (Range 99–110)",
+      "targetSource": "UOB YE 2027 / Cambridge Currencies",
+      "targetUrl": "https://cambridgecurrencies.com/usd-forecast-2027/",
+      "sourceUrl": "https://www.investing.com/indices/usdollar-historical-data",
+      "feedType": "Snapshot · Dec 18",
+      "color": "#14b8a6",
+      "labels": ["Nov 19", "Nov 20", "Nov 23", "Nov 24", "Nov 25", "Nov 26", "Nov 27", "Nov 30", "Dec 01", "Dec 02", "Dec 03", "Dec 04", "Dec 07", "Dec 08", "Dec 09", "Dec 10", "Dec 11", "Dec 14", "Dec 15", "Dec 16", "Dec 17", "Dec 18"],
+      "series": [103.89, 103.81, 104.32, 103.81, 103.67, 103.67, 104.01, 104.39, 104.72, 104.84, 105.04, 104.90, 104.64, 104.74, 104.65, 105.67, 105.51, 105.92, 105.72, 106.62, 106.04, 106.29]
+    }
+    {
       "id": "us10y",
       "ticker": "US10Y",
       "name": "US 10-Year Treasury Yield",
