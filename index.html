@@ -110,8 +110,7 @@
         <button data-cat="Macro" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Macro</button>
         <button data-cat="Equities & Vol" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Equities &amp; Vol</button>
         <button data-cat="Rates" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Rates &amp; Spreads</button>
-        <button data-cat="Commodities" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Commodities</button>
-        <button data-cat="Crypto" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Crypto</button>
+        <button data-cat="Commodities & Crypto" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition">Commodities &amp; Crypto</button>
       </div>
       <div class="relative w-full sm:w-64">
         <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -148,7 +147,7 @@
           <div class="relative h-60"><canvas id="chart-overview-dxy"></canvas></div>
         </div>
 
-        <div data-chart-cats="All,Crypto" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+        <div data-chart-cats="All,Commodities & Crypto" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <h2 id="overview-btc-title" class="text-sm font-semibold">Bitcoin (BTC / USD) — 1 Month</h2>
@@ -192,7 +191,7 @@
           <div class="relative h-60"><canvas id="chart-overview-fomc"></canvas></div>
         </div>
 
-        <div data-chart-cats="Equities & Vol,Commodities,Crypto" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+        <div data-chart-cats="Equities & Vol,Commodities & Crypto" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <h2 class="text-sm font-semibold">2026 Asset Returns vs. 2027 Target Upside (%)</h2>
@@ -690,7 +689,7 @@
           id: 'oil',
           ticker: 'WTI',
           name: 'Crude Oil Futures (CLW00)',
-          category: 'Commodities',
+          category: 'Commodities & Crypto',
           price: 81.05,
           formattedPrice: '$81.05',
           changePct: 0.45,
@@ -710,7 +709,7 @@
           id: 'gold',
           ticker: 'GOLD',
           name: 'Gold Futures (GCW00)',
-          category: 'Commodities',
+          category: 'Commodities & Crypto',
           price: 3675.10,
           formattedPrice: '$3,675.10',
           changePct: -0.08,
@@ -730,7 +729,7 @@
           id: 'silver',
           ticker: 'SILVER',
           name: 'Silver Futures (SIW00)',
-          category: 'Commodities',
+          category: 'Commodities & Crypto',
           price: 43.14,
           formattedPrice: '$43.14',
           changePct: 0.00,
@@ -750,7 +749,7 @@
           id: 'btc',
           ticker: 'BTC',
           name: 'Bitcoin (BTC / USD)',
-          category: 'Crypto',
+          category: 'Commodities & Crypto',
           price: 46978.86,
           formattedPrice: '$46,978.86',
           changePct: -0.14,
@@ -904,7 +903,12 @@
         }
         if (Array.isArray(parsed.markets)) {
           const byId = new Map(state.markets.map(item => [item.id, item]));
-          parsed.markets.forEach(item => { if (item && item.id) byId.set(item.id, { ...(byId.get(item.id) || {}), ...item }); });
+          parsed.markets.forEach(item => {
+            if (!item || !item.id) return;
+            const norm = { ...item };
+            if (norm.category === 'Commodities' || norm.category === 'Crypto') norm.category = 'Commodities & Crypto';
+            byId.set(item.id, { ...(byId.get(item.id) || {}), ...norm });
+          });
           state.markets = Array.from(byId.values());
           updated = true;
         }
@@ -997,11 +1001,11 @@
         { label: 'S&P 500 (SPX)', value: spx.formattedPrice, sub: `${spx.changePct >= 0 ? '+' : ''}${spx.changePct}% • Tgt 8,500`, tone: spx.changePct >= 0 ? 'emerald' : 'rose', cats: ['All', 'Equities & Vol'] },
         { label: 'QQQ ETF', value: qqq.formattedPrice, sub: `${qqq.changePct >= 0 ? '+' : ''}${qqq.changePct}% • 52W $762.86`, tone: qqq.changePct >= 0 ? 'emerald' : 'rose', cats: ['All', 'Equities & Vol'] },
         { label: 'VIX Index', value: vix.formattedPrice, sub: `${vix.changePct >= 0 ? '+' : ''}${vix.changePct}% • Spot Vol`, tone: vix.changePct <= 0 ? 'emerald' : 'rose', cats: ['All', 'Equities & Vol'] },
-        { label: 'WTI Oil', value: oil.formattedPrice, sub: `${oil.changePct >= 0 ? '+' : ''}${oil.changePct}% • Tgt $75`, tone: 'amber', cats: ['All', 'Commodities'] },
-        { label: 'Gold Futures', value: gold.formattedPrice, sub: `${gold.changePct >= 0 ? '+' : ''}${gold.changePct}% • Tgt $4,500`, tone: 'amber', cats: ['All', 'Commodities'] },
-        { label: 'Silver Futures', value: silver.formattedPrice, sub: `${silver.changePct >= 0 ? '+' : ''}${silver.changePct}% • Ratio ~75`, tone: 'blue', cats: ['All', 'Commodities'] },
+        { label: 'WTI Oil', value: oil.formattedPrice, sub: `${oil.changePct >= 0 ? '+' : ''}${oil.changePct}% • Tgt $75`, tone: 'amber', cats: ['All', 'Commodities & Crypto'] },
+        { label: 'Gold Futures', value: gold.formattedPrice, sub: `${gold.changePct >= 0 ? '+' : ''}${gold.changePct}% • Tgt $4,500`, tone: 'amber', cats: ['All', 'Commodities & Crypto'] },
+        { label: 'Silver Futures', value: silver.formattedPrice, sub: `${silver.changePct >= 0 ? '+' : ''}${silver.changePct}% • Ratio ~75`, tone: 'blue', cats: ['All', 'Commodities & Crypto'] },
         // Row 2 under All: BTC, US10, US2, Fed Rate, CPI, Latest monthly job creation
-        { label: 'Bitcoin (BTC)', value: btc.formattedPrice, sub: `${btc.changePct >= 0 ? '+' : ''}${btc.changePct}% • Tgt $100k`, tone: btc.changePct >= 0 ? 'emerald' : 'rose', cats: ['All', 'Crypto'] },
+        { label: 'Bitcoin (BTC)', value: btc.formattedPrice, sub: `${btc.changePct >= 0 ? '+' : ''}${btc.changePct}% • Tgt $100k`, tone: btc.changePct >= 0 ? 'emerald' : 'rose', cats: ['All', 'Commodities & Crypto'] },
         { label: 'US 10Y Yield', value: y10.formattedPrice, sub: '10Y Treasury', tone: 'blue', cats: ['All', 'Rates'] },
         { label: 'US 2Y Yield', value: y2.formattedPrice, sub: `Spread: ${((y10.price - y2.price) >= 0 ? '+' : '') + Math.round((y10.price - y2.price) * 100)} bps`, tone: 'emerald', cats: ['All', 'Rates'] },
         { label: 'Fed Funds Rate', value: '4.00–4.25%', sub: '2027 SEP: 4.6%', tone: 'amber', cats: ['All', 'Macro', 'Rates'] },
@@ -1015,7 +1019,13 @@
         { label: 'US Dollar (DXY)', value: dxy ? dxy.formattedPrice : '106.29', sub: dxy ? `${dxy.changePct >= 0 ? '+' : ''}${dxy.changePct}% • Tgt 106.8` : 'Tgt 106.8', tone: 'emerald', cats: ['Macro'] }
       ];
       const kpis = allKpis.filter(k => k.cats.includes(state.selectedCategory));
-      document.getElementById('kpi-strip').innerHTML = kpis.map(k => `
+      const kpiStrip = document.getElementById('kpi-strip');
+      kpiStrip.className = kpis.length === 4
+        ? 'grid grid-cols-2 lg:grid-cols-4 gap-3'
+        : kpis.length === 3
+          ? 'grid grid-cols-1 sm:grid-cols-3 gap-3'
+          : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3';
+      kpiStrip.innerHTML = kpis.map(k => `
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5 shadow-sm">
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${k.label}</div>
           <div class="text-lg font-bold tracking-tight tabular-nums mt-1">${k.value}</div>
@@ -1615,7 +1625,7 @@
               ? 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition'
               : 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition';
           });
-          if (state.activeTab === 'macro' && ['Equities & Vol', 'Commodities', 'Crypto'].includes(state.selectedCategory)) {
+          if (state.activeTab === 'macro' && ['Equities & Vol', 'Commodities & Crypto'].includes(state.selectedCategory)) {
             switchTab('markets');
             return;
           }
