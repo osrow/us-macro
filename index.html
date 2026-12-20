@@ -896,8 +896,18 @@
         if (!res.ok) return false;
         const parsed = await res.json();
         let updated = false;
-        if (Array.isArray(parsed.macroVariables)) { state.macroVariables = parsed.macroVariables; updated = true; }
-        if (Array.isArray(parsed.markets)) { state.markets = parsed.markets; updated = true; }
+        if (Array.isArray(parsed.macroVariables)) {
+          const byId = new Map(state.macroVariables.map(item => [item.id, item]));
+          parsed.macroVariables.forEach(item => { if (item && item.id) byId.set(item.id, { ...(byId.get(item.id) || {}), ...item }); });
+          state.macroVariables = Array.from(byId.values());
+          updated = true;
+        }
+        if (Array.isArray(parsed.markets)) {
+          const byId = new Map(state.markets.map(item => [item.id, item]));
+          parsed.markets.forEach(item => { if (item && item.id) byId.set(item.id, { ...(byId.get(item.id) || {}), ...item }); });
+          state.markets = Array.from(byId.values());
+          updated = true;
+        }
         if (parsed.fomcSep) { state.fomcSep = parsed.fomcSep; updated = true; }
         if (updated) {
           const ts = parsed.exportedAt ? String(parsed.exportedAt) : 'Latest snapshot';
