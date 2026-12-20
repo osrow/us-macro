@@ -125,8 +125,8 @@
       <div id="kpi-strip" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></div>
 
       <!-- Featured Charts Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+      <div id="overview-charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div data-chart-cats="Equities & Vol" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <h2 class="text-sm font-semibold">S&amp;P 500 (SPX) Intraday — Dec 18, 2026</h2>
@@ -137,7 +137,7 @@
           <div class="relative h-60"><canvas id="chart-overview-spx"></canvas></div>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+        <div data-chart-cats="Rates" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <h2 class="text-sm font-semibold">US Treasury 10Y–2Y Spread (T10Y2Y)</h2>
@@ -148,7 +148,7 @@
           <div class="relative h-60"><canvas id="chart-overview-spread"></canvas></div>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+        <div data-chart-cats="Macro,Rates" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <h2 class="text-sm font-semibold">FOMC Rate Path &amp; Core PCE (Dec 2026 SEP)</h2>
@@ -159,7 +159,7 @@
           <div class="relative h-60"><canvas id="chart-overview-fomc"></canvas></div>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
+        <div data-chart-cats="Equities & Vol,Commodities,Crypto" class="overview-chart-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 shadow-sm">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <h2 class="text-sm font-semibold">2026 Asset Returns vs. 2027 Target Upside (%)</h2>
@@ -171,8 +171,30 @@
         </div>
       </div>
 
+      <!-- Filtered Macro Snapshot (shown when Macro or Rates selected) -->
+      <div id="overview-macro-card" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h2 class="text-sm font-semibold">US Macro Variables — Quick Snapshot</h2>
+          <button data-goto-tab="macro" class="goto-tab-btn text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">Open Full Macro View →</button>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 dark:bg-slate-850 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="px-4 py-2.5">Variable</th>
+                <th class="px-4 py-2.5 text-right">Current</th>
+                <th class="px-4 py-2.5 text-right">2027 Target</th>
+                <th class="px-4 py-2.5">Release</th>
+                <th class="px-4 py-2.5">Source</th>
+              </tr>
+            </thead>
+            <tbody id="overview-macro-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Compact Market Watchlist Snapshot -->
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden shadow-sm">
+      <div id="overview-markets-card" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden shadow-sm">
         <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <h2 class="text-sm font-semibold">All 9 Tracked Markets — Quick Snapshot</h2>
           <button data-goto-tab="markets" class="goto-tab-btn text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">Open Full Charts →</button>
@@ -885,14 +907,31 @@
     function renderKpiStrip() {
       const btc = state.markets.find(m => m.id === 'btc');
       const spx = state.markets.find(m => m.id === 'spx');
-      const kpis = [
-        { label: 'Fed Funds Rate', value: '4.00–4.25%', sub: '2027 SEP: 4.6%', tone: 'amber' },
-        { label: 'US 10Y Yield', value: '4.98%', sub: 'Dec 18 close', tone: 'blue' },
-        { label: 'US 2Y Yield', value: '4.81%', sub: 'Spread: +17 bps', tone: 'emerald' },
-        { label: 'Headline CPI', value: '3.7% YoY', sub: 'Core: 2.9% YoY', tone: 'rose' },
-        { label: 'S&P 500 (SPX)', value: spx.formattedPrice, sub: '+1.46% • Tgt 8,500', tone: 'emerald' },
-        { label: 'Bitcoin (BTC)', value: btc.formattedPrice, sub: `${btc.changePct >= 0 ? '+' : ''}${btc.changePct}% • Tgt $100k`, tone: btc.changePct >= 0 ? 'emerald' : 'rose' }
+      const qqq = state.markets.find(m => m.id === 'qqq');
+      const vix = state.markets.find(m => m.id === 'vix');
+      const oil = state.markets.find(m => m.id === 'oil');
+      const gold = state.markets.find(m => m.id === 'gold');
+      const silver = state.markets.find(m => m.id === 'silver');
+      const y10 = state.markets.find(m => m.id === 'us10y');
+      const y2 = state.markets.find(m => m.id === 'us2y');
+      const allKpis = [
+        { label: 'Fed Funds Rate', value: '4.00–4.25%', sub: '2027 SEP: 4.6%', tone: 'amber', cats: ['All', 'Macro', 'Rates'] },
+        { label: 'US 10Y Yield', value: y10.formattedPrice, sub: 'Dec 18 close', tone: 'blue', cats: ['All', 'Rates'] },
+        { label: 'US 2Y Yield', value: y2.formattedPrice, sub: 'Spread: +17 bps', tone: 'emerald', cats: ['All', 'Rates'] },
+        { label: 'Headline CPI', value: '3.7% YoY', sub: 'Core: 2.9% YoY', tone: 'rose', cats: ['All', 'Macro'] },
+        { label: 'Core PCE YoY', value: '3.3%', sub: '2027 SEP: 2.7%', tone: 'rose', cats: ['Macro'] },
+        { label: 'Real GDP Q3', value: '+4.3%', sub: '2027 SEP: 2.5%', tone: 'emerald', cats: ['Macro'] },
+        { label: 'Unemployment', value: '4.0%', sub: '2027 SEP: 4.2%', tone: 'emerald', cats: ['Macro'] },
+        { label: 'ISM Mfg PMI', value: '55.4%', sub: '11th mo. expansion', tone: 'blue', cats: ['Macro'] },
+        { label: 'S&P 500 (SPX)', value: spx.formattedPrice, sub: `${spx.changePct >= 0 ? '+' : ''}${spx.changePct}% • Tgt 8,500`, tone: spx.changePct >= 0 ? 'emerald' : 'rose', cats: ['All', 'Equities & Vol'] },
+        { label: 'QQQ ETF', value: qqq.formattedPrice, sub: `${qqq.changePct >= 0 ? '+' : ''}${qqq.changePct}% • 52W $762.86`, tone: qqq.changePct >= 0 ? 'emerald' : 'rose', cats: ['Equities & Vol'] },
+        { label: 'VIX Index', value: vix.formattedPrice, sub: `${vix.changePct >= 0 ? '+' : ''}${vix.changePct}% • Spot Vol`, tone: vix.changePct <= 0 ? 'emerald' : 'rose', cats: ['Equities & Vol'] },
+        { label: 'WTI Oil', value: oil.formattedPrice, sub: `${oil.changePct >= 0 ? '+' : ''}${oil.changePct}% • Tgt $75`, tone: 'amber', cats: ['Commodities'] },
+        { label: 'Gold Futures', value: gold.formattedPrice, sub: `${gold.changePct >= 0 ? '+' : ''}${gold.changePct}% • Tgt $4,500`, tone: 'amber', cats: ['Commodities'] },
+        { label: 'Silver Futures', value: silver.formattedPrice, sub: `${silver.changePct >= 0 ? '+' : ''}${silver.changePct}% • Ratio ~75`, tone: 'blue', cats: ['Commodities'] },
+        { label: 'Bitcoin (BTC)', value: btc.formattedPrice, sub: `${btc.changePct >= 0 ? '+' : ''}${btc.changePct}% • Tgt $100k`, tone: btc.changePct >= 0 ? 'emerald' : 'rose', cats: ['All', 'Crypto'] }
       ];
+      const kpis = allKpis.filter(k => k.cats.includes(state.selectedCategory));
       document.getElementById('kpi-strip').innerHTML = kpis.map(k => `
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3.5 shadow-sm">
           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${k.label}</div>
@@ -903,8 +942,25 @@
     }
 
     function renderOverviewMarketsTable() {
-      const tbody = document.getElementById('overview-markets-tbody');
+      const mktCard = document.getElementById('overview-markets-card');
+      const macroCard = document.getElementById('overview-macro-card');
+      const macroRows = state.macroVariables.filter(matchesFilter);
+      const showMacro = (state.selectedCategory === 'Macro' || state.selectedCategory === 'Rates') && macroRows.length > 0;
+      macroCard.classList.toggle('hidden', !showMacro);
+      if (showMacro) {
+        document.getElementById('overview-macro-tbody').innerHTML = macroRows.map(v => `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70 transition">
+            <td class="px-4 py-2.5 font-semibold">${v.name}</td>
+            <td class="px-4 py-2.5 text-right font-semibold tabular-nums">${v.current}</td>
+            <td class="px-4 py-2.5 text-right font-medium text-blue-600 dark:text-blue-400 tabular-nums">${v.target2027}</td>
+            <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${v.releaseDate}</td>
+            <td class="px-4 py-2.5"><a href="${v.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">${v.sourceLabel} ↗</a></td>
+          </tr>
+        `).join('');
+      }
       const rows = state.markets.filter(matchesFilter);
+      mktCard.classList.toggle('hidden', state.selectedCategory === 'Macro' && rows.length === 0);
+      const tbody = document.getElementById('overview-markets-tbody');
       tbody.innerHTML = rows.length ? rows.map(m => `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70 transition">
           <td class="px-4 py-2.5 font-semibold"><a href="${m.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500">${m.ticker}</a> <span class="font-normal text-slate-500 dark:text-slate-400 hidden sm:inline">${m.name}</span></td>
@@ -919,6 +975,19 @@
     }
 
     function renderOverviewCharts() {
+      let visibleCount = 0;
+      document.querySelectorAll('.overview-chart-card').forEach(card => {
+        const cats = (card.dataset.chartCats || '').split(',').map(s => s.trim());
+        const show = state.selectedCategory === 'All' || cats.includes(state.selectedCategory);
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+      const chartGrid = document.getElementById('overview-charts-grid');
+      if (chartGrid) {
+        chartGrid.className = visibleCount === 1
+          ? 'grid grid-cols-1 gap-5'
+          : 'grid grid-cols-1 lg:grid-cols-2 gap-5';
+      }
       // 1. SPX Intraday
       destroyChart('ov_spx');
       const spx = state.markets.find(m => m.id === 'spx');
@@ -1335,6 +1404,14 @@
               ? 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition'
               : 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition';
           });
+          if (state.activeTab === 'macro' && ['Equities & Vol', 'Commodities', 'Crypto'].includes(state.selectedCategory)) {
+            switchTab('markets');
+            return;
+          }
+          if (state.activeTab === 'markets' && state.selectedCategory === 'Macro') {
+            switchTab('macro');
+            return;
+          }
           renderAll();
         });
       });
