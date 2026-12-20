@@ -898,8 +898,21 @@
           btc.changePct = Number(chg.toFixed(2));
           btc.feedType = 'Live API · Synced';
           const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          btc.labels = [...btc.labels.slice(-30), nowStr];
-          btc.series = [...btc.series.slice(-30), price];
+          // Fetch live 30-day daily history from CoinGecko (non-blocking fallback)
+          try {
+            const histRes = await fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=30&interval=daily', { cache: 'no-store' });
+            if (histRes.ok) {
+              const histData = await histRes.json();
+              if (Array.isArray(histData.prices) && histData.prices.length > 5) {
+                btc.labels = histData.prices.map(([ts]) => new Date(ts).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }));
+                btc.series = histData.prices.map(([, p]) => Number(p.toFixed(2)));
+                btc.series[btc.series.length - 1] = Number(price.toFixed(2));
+              }
+            }
+          } catch (e) {
+            btc.labels = [...btc.labels.slice(-30), nowStr];
+            btc.series = [...btc.series.slice(-30), price];
+          }
           state.lastBtcLiveSync = nowStr;
           dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
           const updatedAt = new Date().toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
