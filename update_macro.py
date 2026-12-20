@@ -112,7 +112,7 @@ for mid, (ticker, dollar) in yf_map.items():
 for mid, sid in [("us10y", "DGS10"), ("us2y", "DGS2")]:
     if mid not in mkt_by_id:
         continue
-    obs = list(reversed(fred_latest(sid, 10)))
+    obs = list(reversed(fred_latest(sid, 22)))
     if not obs:
         continue
     vals = [float(o["value"]) for o in obs]
