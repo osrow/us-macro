@@ -25,6 +25,18 @@ def fred_yoy(series_id):
     prev_yr = float(obs[12]["value"])
     return round(((cur / prev_yr) - 1) * 100, 1), obs[0]["date"]
 
+def fred_prev_year_close(series_id, year):
+    url = (
+        f"https://api.stlouisfed.org/fred/series/observations"
+        f"?series_id={series_id}&api_key={FRED_KEY}&file_type=json"
+        f"&observation_start={year - 1}-12-20&observation_end={year - 1}-12-31"
+        f"&sort_order=desc&limit=5"
+    )
+    with urllib.request.urlopen(url, timeout=15) as r:
+        obs = json.loads(r.read().decode())["observations"]
+    vals = [float(o["value"]) for o in obs if o["value"] != "."]
+    return vals[0] if vals else None
+
 with open(SNAPSHOT_PATH, "r", encoding="utf-8") as f:
     snap = json.load(f)
 
@@ -185,7 +197,7 @@ for mid, (yf_sym, ticker, name, category, prefix, snap_only) in yf_markets.items
     except Exception as e:
         print(f"[warn] Failed {mid} ({yf_sym}): {e}")
 
-# --- 3. Update Treasury Yields via FRED ---
+# --- 3. Update Treasury Yields via FRED (with YTD % change) ---
 for mid, sid in [("us10y", "DGS10"), ("us2y", "DGS2")]:
     if mid not in mkt_by_id:
         continue
@@ -198,6 +210,9 @@ for mid, sid in [("us10y", "DGS10"), ("us2y", "DGS2")]:
     m["formattedPrice"] = f"{vals[-1]:.2f}%"
     if len(vals) >= 2 and vals[-2] != 0:
         m["changePct"] = round(((vals[-1] / vals[-2]) - 1) * 100, 2)
+    ytd_base = fred_prev_year_close(sid, now_utc.year)
+    if ytd_base:
+        m["ytdPct"] = round(((vals[-1] / ytd_base) - 1) * 100, 2)
     m["labels"] = [o["date"][5:] for o in obs]
     m["series"] = vals
     m["feedType"] = f"FRED · {obs[-1]['date']}"
