@@ -236,11 +236,11 @@
             <thead class="bg-slate-50 dark:bg-slate-850 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
               <tr>
                 <th class="px-4 py-2.5">Asset</th>
+                <th class="px-4 py-2.5 text-right">Current</th>
                 <th class="px-4 py-2.5 text-right">Day Chg</th>
                 <th class="px-4 py-2.5 text-right">YTD</th>
                 <th class="px-4 py-2.5 text-right">2027 Target</th>
                 <th class="px-4 py-2.5">Target Source</th>
-                <th class="px-4 py-2.5 text-right">Current</th>
                 <th class="px-4 py-2.5">Category</th>
                 <th class="px-4 py-2.5">Data Feed</th>
               </tr>
@@ -548,7 +548,7 @@
           id: 'ism_mfg',
           name: 'ISM Manufacturing PMI',
           category: 'Macro',
-          current: '55.4%',
+          : '55.4%',
           subValue: 'Nov 2026 (-0.1 pt vs Oct 55.5%)',
           target2027: 'Expansionary (>50)',
           targetRange: 'New Orders: 56.9 • Prices: 70.2',
@@ -568,7 +568,7 @@
           id: 'retail_sales',
           name: 'US Retail & Food Services Sales',
           category: 'Macro',
-          current: '$748.7B',
+          : '$748.7B',
           subValue: 'Nov 2026 (0.0% MoM • +6.2% YoY)',
           target2027: 'Steady nominal spending',
           targetRange: 'Ex-Gas: +0.5% MoM (Oct: +0.3%)',
@@ -588,7 +588,7 @@
           id: 'umich',
           name: 'UMich Consumer Sentiment',
           category: 'Macro',
-          current: '56.4',
+          : '56.4',
           subValue: 'Dec 2026 Final (Nov: 51.5)',
           target2027: 'Recovering from subdued base',
           targetRange: '1Y Infl. Exp: 3.5% • 5Y: 3.2%',
@@ -608,7 +608,7 @@
           id: 't10y2y',
           name: '10Y–2Y Treasury Spread',
           category: 'Rates',
-          current: '+0.17%',
+          : '+0.17%',
           subValue: 'Dec 18, 2026 (+17 bps)',
           target2027: 'Positive / Watch flattening',
           targetRange: '10Y: 4.98% • 2Y: 4.81%',
@@ -1693,7 +1693,7 @@
         { label: 'US 2Y Yield', value: y2.formattedPrice, sub: `Spread: ${((y10.price - y2.price) >= 0 ? '+' : '') + Math.round((y10.price - y2.price) * 100)} bps`, tone: 'emerald', cats: ['All', 'Rates'] },
         { label: 'Fed Funds Rate', value: '4.00–4.25%', sub: '2027 SEP: 4.6%', tone: 'amber', cats: ['All', 'Macro', 'Rates'] },
         { label: 'Headline CPI', value: '3.7% YoY', sub: 'Core: 2.9% YoY', tone: 'rose', cats: ['All', 'Macro'] },
-        { label: 'Monthly Jobs', value: payrolls ? payrolls.current : '-6,000', sub: 'Nonfarm Payrolls (Nov)', tone: 'blue', cats: ['All', 'Macro'] },
+        { label: 'Monthly Jobs', value: payrolls ? payrolls. : '-6,000', sub: 'Nonfarm Payrolls (Nov)', tone: 'blue', cats: ['All', 'Macro'] },
         // Additional Macro-only KPIs
         { label: 'Core PCE YoY', value: '3.3%', sub: '2027 SEP: 2.7%', tone: 'rose', cats: ['Macro'] },
         { label: 'Real GDP Q3', value: '+4.3%', sub: '2027 SEP: 2.5%', tone: 'emerald', cats: ['Macro'] },
@@ -1727,7 +1727,7 @@
         document.getElementById('overview-macro-tbody').innerHTML = macroRows.map(v => `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70 transition">
             <td class="px-4 py-2.5 font-semibold">${v.name}</td>
-            <td class="px-4 py-2.5 text-right font-semibold tabular-nums">${v.current}</td>
+            <td class="px-4 py-2.5 text-right font-semibold tabular-nums">${v.}</td>
             <td class="px-4 py-2.5 text-right font-medium text-blue-600 dark:text-blue-400 tabular-nums">${v.target2027}</td>
             <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${v.releaseDate}</td>
             <td class="px-4 py-2.5"><a href="${v.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">${v.sourceLabel} ↗</a></td>
@@ -1747,15 +1747,15 @@
       tbody.innerHTML = rows.length ? rows.map(m => `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/70 transition">
           <td class="px-4 py-2.5 font-semibold"><a href="${m.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500">${m.ticker}</a> <span class="font-normal text-slate-500 dark:text-slate-400 hidden sm:inline">${m.name}</span></td>
-          <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${m.category}</td>
           <td class="px-4 py-2.5 text-right font-semibold tabular-nums">${m.formattedPrice}</td>
           <td class="px-4 py-2.5 text-right font-medium tabular-nums ${m.changePct > 0 ? 'text-emerald-600 dark:text-emerald-400' : m.changePct < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">${m.changePct > 0 ? '+' : ''}${m.changePct.toFixed(2)}%</td>
           <td class="px-4 py-2.5 text-right font-medium tabular-nums">${fmtYtd(m.ytdPct)}</td>
           <td class="px-4 py-2.5 text-right font-semibold tabular-nums text-blue-600 dark:text-blue-400">${m.targetDisplay}</td>
           <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${m.targetSource}</td>
+          <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400">${m.category}</td>
           <td class="px-4 py-2.5"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium ${m.id === 'btc' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">${m.feedType}</span></td>
         </tr>
-      `).join('') : `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No matching assets for current filter.</td></tr>`;
+      `).join('') : `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No matching assets for  filter.</td></tr>`;
     }
 
     function renderOverviewCharts() {
@@ -2032,8 +2032,8 @@
             </div>
             <div class="grid grid-cols-2 gap-3 mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-850/90 border border-slate-200/60 dark:border-slate-800">
               <div>
-                <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Current</div>
-                <div class="text-lg font-bold tabular-nums">${v.current}</div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400"></div>
+                <div class="text-lg font-bold tabular-nums">${v.}</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400">${v.subValue}</div>
               </div>
               <div>
