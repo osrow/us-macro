@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-23 05:53 UTC",
+  "exportedAt": "2026-12-23 13:38 UTC",
   "macroVariables": [
     {
       "id": "fed_funds",
@@ -12,7 +12,7 @@
       "longerRun": "3.4%",
       "badge": "Restrictive / Hiking",
       "badgeTone": "amber",
-      "releaseDate": "2026-12-22",
+      "releaseDate": "2026-12-23",
       "nextRelease": "Jan 2027 FOMC",
       "cadence": "8\u00d7 / year",
       "sourceLabel": "Federal Reserve / FRED (DFF)",
@@ -342,9 +342,9 @@
       "ticker": "VIX",
       "name": "CBOE Volatility Index",
       "category": "Equities & Vol",
-      "price": 17.35,
-      "formattedPrice": "17.35",
-      "changePct": 2.06,
+      "price": 17.15,
+      "formattedPrice": "17.15",
+      "changePct": 0.88,
       "prevClose": "20.38",
       "range": "17.15 \u2013 21.19 (VIZ26: 24.58)",
       "targetValue": null,
@@ -376,7 +376,7 @@
         "Dec 17",
         "Dec 18",
         "Dec 21",
-        "Dec 22"
+        "Dec 23"
       ],
       "series": [
         26.62,
@@ -400,18 +400,18 @@
         20.38,
         17.39,
         17.0,
-        17.35
+        17.15
       ],
-      "ytdPct": 16.05
+      "ytdPct": 14.72
     },
     {
       "id": "oil",
       "ticker": "WTI",
       "name": "Crude Oil Futures (CLW00)",
       "category": "Commodities",
-      "price": 83.78,
-      "formattedPrice": "$83.78",
-      "changePct": -0.66,
+      "price": 81.87,
+      "formattedPrice": "$81.87",
+      "changePct": -2.93,
       "prevClose": "$80.69",
       "range": "Day: $79.93 \u2013 $81.23",
       "targetValue": 75,
@@ -467,18 +467,18 @@
         81.25,
         81.94,
         84.34,
-        83.78
+        81.87
       ],
-      "ytdPct": 45.91
+      "ytdPct": 42.58
     },
     {
       "id": "gold",
       "ticker": "GOLD",
       "name": "Gold Futures (GCW00)",
       "category": "Commodities",
-      "price": 3606.4,
-      "formattedPrice": "$3,606.40",
-      "changePct": -0.02,
+      "price": 3616.3,
+      "formattedPrice": "$3,616.30",
+      "changePct": 0.25,
       "prevClose": "$3,677.90",
       "range": "2026 Peak: $5,318.40 (Jan 29)",
       "targetValue": 4500,
@@ -534,18 +534,18 @@
         3677.9,
         3635.9,
         3607.3,
-        3606.4
+        3616.3
       ],
-      "ytdPct": -16.92
+      "ytdPct": -16.7
     },
     {
       "id": "silver",
       "ticker": "SILVER",
       "name": "Silver Futures (SIW00)",
       "category": "Commodities",
-      "price": 41.18,
-      "formattedPrice": "$41.18",
-      "changePct": 0.5,
+      "price": 41.58,
+      "formattedPrice": "$41.58",
+      "changePct": 1.48,
       "prevClose": "$43.139",
       "range": "2026 Peak: $115.08 (Jan 26)",
       "targetValue": 60,
@@ -601,18 +601,18 @@
         42.75,
         41.92,
         40.98,
-        41.18
+        41.58
       ],
-      "ytdPct": -41.28
+      "ytdPct": -40.71
     },
     {
       "id": "btc",
       "ticker": "BTC",
       "name": "Bitcoin (BTC / USD)",
       "category": "Crypto",
-      "price": 47045.57,
-      "formattedPrice": "$47,045.57",
-      "changePct": 4.58,
+      "price": 46888.52,
+      "formattedPrice": "$46,888.52",
+      "changePct": -2.28,
       "prevClose": "$47,045.30",
       "range": "2026 Peak: $96,929.33 (Jan 14)",
       "targetValue": 100000,
@@ -623,7 +623,6 @@
       "feedType": "Auto \u00b7 2026-12-23",
       "color": "#f97316",
       "labels": [
-        "Dec 01",
         "Dec 02",
         "Dec 03",
         "Dec 04",
@@ -644,10 +643,10 @@
         "Dec 19",
         "Dec 20",
         "Dec 21",
+        "Dec 22",
         "Dec 23"
       ],
       "series": [
-        59621.58,
         58867.99,
         52760.89,
         45358.29,
@@ -668,18 +667,19 @@
         47046.84,
         46406.33,
         44984.32,
-        47045.57
+        47983.52,
+        46888.52
       ],
-      "ytdPct": -46.24
+      "ytdPct": -46.42
     },
     {
       "id": "dxy",
       "ticker": "DXY",
       "name": "US Dollar Index",
       "category": "Macro",
-      "price": 106.29,
-      "formattedPrice": "106.29",
-      "changePct": 0.12,
+      "price": 106.34,
+      "formattedPrice": "106.34",
+      "changePct": 0.17,
       "prevClose": "106.04",
       "range": "Day: 105.81 \u2013 106.47 (21-mo high)",
       "targetValue": 106.8,
@@ -735,9 +735,9 @@
         106.05,
         106.29,
         106.16,
-        106.29
+        106.34
       ],
-      "ytdPct": 8.15
+      "ytdPct": 8.2
     },
     {
       "id": "us10y",
