@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-25 17:41 UTC",
+  "exportedAt": "2026-12-25 22:48 UTC",
   "macroVariables": [
     {
       "id": "fed_funds",
@@ -610,9 +610,9 @@
       "ticker": "BTC",
       "name": "Bitcoin (BTC / USD)",
       "category": "Crypto",
-      "price": 49340.47,
-      "formattedPrice": "$49,340.47",
-      "changePct": 0.31,
+      "price": 49819.17,
+      "formattedPrice": "$49,819.17",
+      "changePct": 1.28,
       "prevClose": "$47,045.30",
       "range": "2026 Peak: $96,929.33 (Jan 14)",
       "targetValue": 100000,
@@ -668,9 +668,9 @@
         47983.52,
         46998.79,
         49187.5,
-        49340.47
+        49819.17
       ],
-      "ytdPct": -43.62
+      "ytdPct": -43.07
     },
     {
       "id": "dxy",
