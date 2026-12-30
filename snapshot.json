@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-30 11:49 UTC",
+  "exportedAt": "2026-12-30 19:27 UTC",
   "macroVariables": [
     {
       "id": "fed_funds",
@@ -12,7 +12,7 @@
       "longerRun": "3.4%",
       "badge": "Restrictive / Hiking",
       "badgeTone": "amber",
-      "releaseDate": "2026-12-29",
+      "releaseDate": "2026-12-30",
       "nextRelease": "Jan 2027 FOMC",
       "cadence": "8\u00d7 / year",
       "sourceLabel": "Federal Reserve / FRED (DFF)",
@@ -208,9 +208,9 @@
       "ticker": "SPX",
       "name": "S&P 500 Index",
       "category": "Equities & Vol",
-      "price": 7393.4,
-      "formattedPrice": "7,393.40",
-      "changePct": -0.34,
+      "price": 7305.37,
+      "formattedPrice": "7,305.37",
+      "changePct": -1.19,
       "prevClose": "7,196.60",
       "range": "7,181.06 \u2013 7,317.13",
       "targetValue": 8500,
@@ -221,7 +221,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#3b82f6",
       "labels": [
-        "Nov 27",
         "Nov 30",
         "Dec 01",
         "Dec 02",
@@ -242,10 +241,10 @@
         "Dec 23",
         "Dec 24",
         "Dec 28",
-        "Dec 29"
+        "Dec 29",
+        "Dec 30"
       ],
       "series": [
-        7297.49,
         7344.73,
         7404.2,
         7401.26,
@@ -266,18 +265,19 @@
         7378.44,
         7430.93,
         7418.97,
-        7393.4
+        7393.4,
+        7305.37
       ],
-      "ytdPct": 8.0
+      "ytdPct": 6.72
     },
     {
       "id": "qqq",
       "ticker": "QQQ",
       "name": "Invesco QQQ Trust",
       "category": "Equities & Vol",
-      "price": 674.72,
-      "formattedPrice": "$674.72",
-      "changePct": -0.58,
+      "price": 666.25,
+      "formattedPrice": "$666.25",
+      "changePct": -1.26,
       "prevClose": "$667.39",
       "range": "52W: $555.60 \u2013 $762.86",
       "targetValue": 762.86,
@@ -288,7 +288,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#8b5cf6",
       "labels": [
-        "Nov 27",
         "Nov 30",
         "Dec 01",
         "Dec 02",
@@ -309,10 +308,10 @@
         "Dec 23",
         "Dec 24",
         "Dec 28",
-        "Dec 29"
+        "Dec 29",
+        "Dec 30"
       ],
       "series": [
-        650.99,
         658.15,
         670.01,
         666.26,
@@ -333,18 +332,19 @@
         677.26,
         680.84,
         678.67,
-        674.72
+        674.72,
+        666.25
       ],
-      "ytdPct": 9.83
+      "ytdPct": 8.46
     },
     {
       "id": "vix",
       "ticker": "VIX",
       "name": "CBOE Volatility Index",
       "category": "Equities & Vol",
-      "price": 15.67,
-      "formattedPrice": "15.67",
-      "changePct": 0.77,
+      "price": 17.03,
+      "formattedPrice": "17.03",
+      "changePct": 9.52,
       "prevClose": "20.38",
       "range": "17.15 \u2013 21.19 (VIZ26: 24.58)",
       "targetValue": null,
@@ -400,18 +400,18 @@
         14.82,
         15.43,
         15.55,
-        15.67
+        17.03
       ],
-      "ytdPct": 4.82
+      "ytdPct": 13.91
     },
     {
       "id": "oil",
       "ticker": "WTI",
       "name": "Crude Oil Futures (CLW00)",
       "category": "Commodities",
-      "price": 76.95,
-      "formattedPrice": "$76.95",
-      "changePct": -2.51,
+      "price": 76.63,
+      "formattedPrice": "$76.63",
+      "changePct": -2.91,
       "prevClose": "$80.69",
       "range": "Day: $79.93 \u2013 $81.23",
       "targetValue": 75,
@@ -467,18 +467,18 @@
         80.93,
         79.89,
         78.93,
-        76.95
+        76.63
       ],
-      "ytdPct": 34.01
+      "ytdPct": 33.46
     },
     {
       "id": "gold",
       "ticker": "GOLD",
       "name": "Gold Futures (GCW00)",
       "category": "Commodities",
-      "price": 3549.8,
-      "formattedPrice": "$3,549.80",
-      "changePct": -0.4,
+      "price": 3539.8,
+      "formattedPrice": "$3,539.80",
+      "changePct": -0.68,
       "prevClose": "$3,677.90",
       "range": "2026 Peak: $5,318.40 (Jan 29)",
       "targetValue": 4500,
@@ -534,18 +534,18 @@
         3646.7,
         3603.1,
         3564.2,
-        3549.8
+        3539.8
       ],
-      "ytdPct": -18.23
+      "ytdPct": -18.46
     },
     {
       "id": "silver",
       "ticker": "SILVER",
       "name": "Silver Futures (SIW00)",
       "category": "Commodities",
-      "price": 41.03,
-      "formattedPrice": "$41.03",
-      "changePct": -0.26,
+      "price": 40.78,
+      "formattedPrice": "$40.78",
+      "changePct": -0.86,
       "prevClose": "$43.139",
       "range": "2026 Peak: $115.08 (Jan 26)",
       "targetValue": 60,
@@ -601,18 +601,18 @@
         42.42,
         41.55,
         41.13,
-        41.03
+        40.78
       ],
-      "ytdPct": -41.5
+      "ytdPct": -41.85
     },
     {
       "id": "btc",
       "ticker": "BTC",
       "name": "Bitcoin (BTC / USD)",
       "category": "Crypto",
-      "price": 48710.07,
-      "formattedPrice": "$48,710.07",
-      "changePct": 1.41,
+      "price": 48187.89,
+      "formattedPrice": "$48,187.89",
+      "changePct": 0.32,
       "prevClose": "$47,045.30",
       "range": "2026 Peak: $96,929.33 (Jan 14)",
       "targetValue": 100000,
@@ -668,18 +668,18 @@
         49236.99,
         48965.03,
         48033.08,
-        48710.07
+        48187.89
       ],
-      "ytdPct": -44.34
+      "ytdPct": -44.93
     },
     {
       "id": "dxy",
       "ticker": "DXY",
       "name": "US Dollar Index",
       "category": "Macro",
-      "price": 106.93,
-      "formattedPrice": "106.93",
-      "changePct": 0.11,
+      "price": 106.87,
+      "formattedPrice": "106.87",
+      "changePct": 0.06,
       "prevClose": "106.04",
       "range": "Day: 105.81 \u2013 106.47 (21-mo high)",
       "targetValue": 106.8,
@@ -735,9 +735,9 @@
         106.06,
         106.4,
         106.81,
-        106.93
+        106.87
       ],
-      "ytdPct": 8.8
+      "ytdPct": 8.74
     },
     {
       "id": "us10y",
@@ -881,10 +881,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 116.02,
-      "formattedPrice": "$116.02",
-      "changePct": -0.84,
-      "ytdPct": -1.44,
+      "price": 114.02,
+      "formattedPrice": "$114.02",
+      "changePct": -1.72,
+      "ytdPct": -3.14,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -899,10 +899,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 63.11,
-      "formattedPrice": "$63.11",
-      "changePct": 1.3,
-      "ytdPct": 41.15,
+      "price": 62.55,
+      "formattedPrice": "$62.55",
+      "changePct": -0.89,
+      "ytdPct": 39.9,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -917,10 +917,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 55.97,
-      "formattedPrice": "$55.97",
-      "changePct": -0.02,
-      "ytdPct": 2.19,
+      "price": 55.4,
+      "formattedPrice": "$55.40",
+      "changePct": -1.01,
+      "ytdPct": 1.16,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -935,10 +935,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 166.3,
-      "formattedPrice": "$166.30",
-      "changePct": -0.62,
-      "ytdPct": 15.51,
+      "price": 164.34,
+      "formattedPrice": "$164.34",
+      "changePct": -1.18,
+      "ytdPct": 14.15,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -953,10 +953,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 169.13,
-      "formattedPrice": "$169.13",
-      "changePct": -0.31,
-      "ytdPct": 9.03,
+      "price": 167.3,
+      "formattedPrice": "$167.30",
+      "changePct": -1.08,
+      "ytdPct": 7.85,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -971,10 +971,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 49.98,
-      "formattedPrice": "$49.98",
-      "changePct": 0.22,
-      "ytdPct": 10.21,
+      "price": 49.26,
+      "formattedPrice": "$49.26",
+      "changePct": -1.45,
+      "ytdPct": 8.61,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -989,10 +989,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 118.42,
-      "formattedPrice": "$118.42",
-      "changePct": -0.08,
-      "ytdPct": -0.83,
+      "price": 117.22,
+      "formattedPrice": "$117.22",
+      "changePct": -1.01,
+      "ytdPct": -1.83,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1007,10 +1007,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 181.71,
-      "formattedPrice": "$181.71",
-      "changePct": 0.2,
-      "ytdPct": 17.38,
+      "price": 180.68,
+      "formattedPrice": "$180.68",
+      "changePct": -0.57,
+      "ytdPct": 16.72,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1025,10 +1025,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 89.24,
-      "formattedPrice": "$89.24",
-      "changePct": -0.06,
-      "ytdPct": 14.88,
+      "price": 88.24,
+      "formattedPrice": "$88.24",
+      "changePct": -1.12,
+      "ytdPct": 13.59,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1043,10 +1043,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 43.59,
-      "formattedPrice": "$43.59",
-      "changePct": -0.09,
-      "ytdPct": 2.11,
+      "price": 43.0,
+      "formattedPrice": "$43.00",
+      "changePct": -1.35,
+      "ytdPct": 0.73,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1061,10 +1061,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 44.87,
-      "formattedPrice": "$44.87",
-      "changePct": -0.69,
-      "ytdPct": 11.2,
+      "price": 44.37,
+      "formattedPrice": "$44.37",
+      "changePct": -1.11,
+      "ytdPct": 9.96,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1079,10 +1079,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 95.21,
-      "formattedPrice": "$95.21",
-      "changePct": -0.54,
-      "ytdPct": -7.53,
+      "price": 93.71,
+      "formattedPrice": "$93.71",
+      "changePct": -1.58,
+      "ytdPct": -8.98,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1097,10 +1097,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 108.15,
-      "formattedPrice": "$108.15",
-      "changePct": -0.52,
-      "ytdPct": 14.78,
+      "price": 106.91,
+      "formattedPrice": "$106.91",
+      "changePct": -1.15,
+      "ytdPct": 13.46,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1115,10 +1115,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 53.01,
-      "formattedPrice": "$53.01",
-      "changePct": -1.85,
-      "ytdPct": 0.55,
+      "price": 51.01,
+      "formattedPrice": "$51.01",
+      "changePct": -3.78,
+      "ytdPct": -3.25,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1133,10 +1133,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 96.32,
-      "formattedPrice": "$96.32",
-      "changePct": -1.88,
-      "ytdPct": -18.02,
+      "price": 92.93,
+      "formattedPrice": "$92.93",
+      "changePct": -3.51,
+      "ytdPct": -20.9,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1151,10 +1151,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 444.03,
-      "formattedPrice": "$444.03",
-      "changePct": -1.74,
-      "ytdPct": 23.3,
+      "price": 435.31,
+      "formattedPrice": "$435.31",
+      "changePct": -1.96,
+      "ytdPct": 20.88,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1169,10 +1169,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 139.97,
-      "formattedPrice": "$139.97",
-      "changePct": -1.85,
-      "ytdPct": 39.44,
+      "price": 137.23,
+      "formattedPrice": "$137.23",
+      "changePct": -1.96,
+      "ytdPct": 36.71,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1187,10 +1187,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 37.2,
-      "formattedPrice": "$37.20",
-      "changePct": -6.16,
-      "ytdPct": -11.49,
+      "price": 34.96,
+      "formattedPrice": "$34.96",
+      "changePct": -6.03,
+      "ytdPct": -16.83,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1205,10 +1205,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 156.25,
-      "formattedPrice": "$156.25",
-      "changePct": 1.84,
-      "ytdPct": 94.41,
+      "price": 161.59,
+      "formattedPrice": "$161.59",
+      "changePct": 3.42,
+      "ytdPct": 101.06,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1223,10 +1223,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 66.96,
-      "formattedPrice": "$66.96",
-      "changePct": -0.65,
-      "ytdPct": 1.52,
+      "price": 65.22,
+      "formattedPrice": "$65.22",
+      "changePct": -2.6,
+      "ytdPct": -1.12,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1241,10 +1241,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 104.66,
-      "formattedPrice": "$104.66",
-      "changePct": 0.43,
-      "ytdPct": -0.97,
+      "price": 105.07,
+      "formattedPrice": "$105.07",
+      "changePct": 0.4,
+      "ytdPct": -0.58,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1259,10 +1259,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 75.04,
-      "formattedPrice": "$75.04",
-      "changePct": -0.64,
-      "ytdPct": 4.86,
+      "price": 74.4,
+      "formattedPrice": "$74.40",
+      "changePct": -0.85,
+      "ytdPct": 3.96,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1277,10 +1277,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 220.34,
-      "formattedPrice": "$220.34",
-      "changePct": -0.15,
-      "ytdPct": 30.56,
+      "price": 217.96,
+      "formattedPrice": "$217.96",
+      "changePct": -1.08,
+      "ytdPct": 29.15,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1295,10 +1295,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 53.36,
-      "formattedPrice": "$53.36",
-      "changePct": -0.34,
-      "ytdPct": 11.66,
+      "price": 52.17,
+      "formattedPrice": "$52.17",
+      "changePct": -2.24,
+      "ytdPct": 9.15,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1313,10 +1313,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 31.36,
-      "formattedPrice": "$31.36",
-      "changePct": -0.35,
-      "ytdPct": -13.44,
+      "price": 30.84,
+      "formattedPrice": "$30.84",
+      "changePct": -1.66,
+      "ytdPct": -14.88,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1331,9 +1331,9 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 38.97,
-      "formattedPrice": "$38.97",
-      "changePct": -2.5,
+      "price": 37.61,
+      "formattedPrice": "$37.61",
+      "changePct": -3.49,
       "ytdPct": null,
       "feedType": "Auto \u00b7 2026-12-30"
     },
@@ -1349,10 +1349,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 56.73,
-      "formattedPrice": "$56.73",
-      "changePct": -0.07,
-      "ytdPct": 3.69,
+      "price": 56.31,
+      "formattedPrice": "$56.31",
+      "changePct": -0.74,
+      "ytdPct": 2.92,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1367,10 +1367,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 53.35,
-      "formattedPrice": "C$53.35",
-      "changePct": 0.21,
-      "ytdPct": 13.53,
+      "price": 53.11,
+      "formattedPrice": "C$53.11",
+      "changePct": -0.45,
+      "ytdPct": 13.02,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1385,10 +1385,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 75.25,
-      "formattedPrice": "$75.25",
-      "changePct": -1.84,
-      "ytdPct": -12.27,
+      "price": 74.49,
+      "formattedPrice": "$74.49",
+      "changePct": -1.02,
+      "ytdPct": -13.16,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1403,10 +1403,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 67.99,
-      "formattedPrice": "$67.99",
-      "changePct": -2.37,
-      "ytdPct": -18.59,
+      "price": 66.94,
+      "formattedPrice": "$66.94",
+      "changePct": -1.54,
+      "ytdPct": -19.85,
       "feedType": "Auto \u00b7 2026-12-30"
     },
     {
@@ -1421,10 +1421,10 @@
       "color": "#64748b",
       "labels": [],
       "series": [],
-      "price": 30.13,
-      "formattedPrice": "$30.13",
-      "changePct": -0.95,
-      "ytdPct": -29.49,
+      "price": 29.47,
+      "formattedPrice": "$29.47",
+      "changePct": -2.21,
+      "ytdPct": -31.04,
       "feedType": "Auto \u00b7 2026-12-30"
     }
   ],
