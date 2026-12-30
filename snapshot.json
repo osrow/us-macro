@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-30 03:30 UTC",
+  "exportedAt": "2026-12-30 11:49 UTC",
   "macroVariables": [
     {
       "id": "fed_funds",
@@ -342,9 +342,9 @@
       "ticker": "VIX",
       "name": "CBOE Volatility Index",
       "category": "Equities & Vol",
-      "price": 15.55,
-      "formattedPrice": "15.55",
-      "changePct": 0.78,
+      "price": 15.67,
+      "formattedPrice": "15.67",
+      "changePct": 0.77,
       "prevClose": "20.38",
       "range": "17.15 \u2013 21.19 (VIZ26: 24.58)",
       "targetValue": null,
@@ -355,7 +355,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#f43f5e",
       "labels": [
-        "Nov 27",
         "Nov 30",
         "Dec 01",
         "Dec 02",
@@ -376,10 +375,10 @@
         "Dec 23",
         "Dec 24",
         "Dec 28",
-        "Dec 29"
+        "Dec 29",
+        "Dec 30"
       ],
       "series": [
-        23.81,
         21.96,
         19.26,
         18.38,
@@ -400,18 +399,19 @@
         15.68,
         14.82,
         15.43,
-        15.55
+        15.55,
+        15.67
       ],
-      "ytdPct": 4.01
+      "ytdPct": 4.82
     },
     {
       "id": "oil",
       "ticker": "WTI",
       "name": "Crude Oil Futures (CLW00)",
       "category": "Commodities",
-      "price": 78.37,
-      "formattedPrice": "$78.37",
-      "changePct": -1.9,
+      "price": 76.95,
+      "formattedPrice": "$76.95",
+      "changePct": -2.51,
       "prevClose": "$80.69",
       "range": "Day: $79.93 \u2013 $81.23",
       "targetValue": 75,
@@ -422,7 +422,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#f59e0b",
       "labels": [
-        "Nov 27",
         "Nov 30",
         "Dec 01",
         "Dec 02",
@@ -443,10 +442,10 @@
         "Dec 23",
         "Dec 24",
         "Dec 28",
-        "Dec 29"
+        "Dec 29",
+        "Dec 30"
       ],
       "series": [
-        83.08,
         82.4,
         86.41,
         86.99,
@@ -467,18 +466,19 @@
         81.29,
         80.93,
         79.89,
-        78.37
+        78.93,
+        76.95
       ],
-      "ytdPct": 36.49
+      "ytdPct": 34.01
     },
     {
       "id": "gold",
       "ticker": "GOLD",
       "name": "Gold Futures (GCW00)",
       "category": "Commodities",
-      "price": 3563.7,
-      "formattedPrice": "$3,563.70",
-      "changePct": -1.09,
+      "price": 3549.8,
+      "formattedPrice": "$3,549.80",
+      "changePct": -0.4,
       "prevClose": "$3,677.90",
       "range": "2026 Peak: $5,318.40 (Jan 29)",
       "targetValue": 4500,
@@ -489,7 +489,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#eab308",
       "labels": [
-        "Nov 27",
         "Nov 30",
         "Dec 01",
         "Dec 02",
@@ -510,10 +509,10 @@
         "Dec 23",
         "Dec 24",
         "Dec 28",
-        "Dec 29"
+        "Dec 29",
+        "Dec 30"
       ],
       "series": [
-        3639.6,
         3665.8,
         3627.7,
         3679.5,
@@ -534,18 +533,19 @@
         3618.6,
         3646.7,
         3603.1,
-        3563.7
+        3564.2,
+        3549.8
       ],
-      "ytdPct": -17.91
+      "ytdPct": -18.23
     },
     {
       "id": "silver",
       "ticker": "SILVER",
       "name": "Silver Futures (SIW00)",
       "category": "Commodities",
-      "price": 41.38,
-      "formattedPrice": "$41.38",
-      "changePct": -0.43,
+      "price": 41.03,
+      "formattedPrice": "$41.03",
+      "changePct": -0.26,
       "prevClose": "$43.139",
       "range": "2026 Peak: $115.08 (Jan 26)",
       "targetValue": 60,
@@ -556,7 +556,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#94a3b8",
       "labels": [
-        "Nov 27",
         "Nov 30",
         "Dec 01",
         "Dec 02",
@@ -577,10 +576,10 @@
         "Dec 23",
         "Dec 24",
         "Dec 28",
-        "Dec 29"
+        "Dec 29",
+        "Dec 30"
       ],
       "series": [
-        43.17,
         42.92,
         42.8,
         44.24,
@@ -601,18 +600,19 @@
         41.46,
         42.42,
         41.55,
-        41.38
+        41.13,
+        41.03
       ],
-      "ytdPct": -41.01
+      "ytdPct": -41.5
     },
     {
       "id": "btc",
       "ticker": "BTC",
       "name": "Bitcoin (BTC / USD)",
       "category": "Crypto",
-      "price": 48192.98,
-      "formattedPrice": "$48,192.98",
-      "changePct": -1.58,
+      "price": 48710.07,
+      "formattedPrice": "$48,710.07",
+      "changePct": 1.41,
       "prevClose": "$47,045.30",
       "range": "2026 Peak: $96,929.33 (Jan 14)",
       "targetValue": 100000,
@@ -623,7 +623,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#f97316",
       "labels": [
-        "Dec 08",
         "Dec 09",
         "Dec 10",
         "Dec 11",
@@ -644,10 +643,10 @@
         "Dec 26",
         "Dec 27",
         "Dec 28",
+        "Dec 29",
         "Dec 30"
       ],
       "series": [
-        47297.52,
         50420.13,
         46876.63,
         46930.45,
@@ -668,18 +667,19 @@
         49297.64,
         49236.99,
         48965.03,
-        48192.98
+        48033.08,
+        48710.07
       ],
-      "ytdPct": -44.93
+      "ytdPct": -44.34
     },
     {
       "id": "dxy",
       "ticker": "DXY",
       "name": "US Dollar Index",
       "category": "Macro",
-      "price": 106.82,
-      "formattedPrice": "106.82",
-      "changePct": 0.4,
+      "price": 106.93,
+      "formattedPrice": "106.93",
+      "changePct": 0.11,
       "prevClose": "106.04",
       "range": "Day: 105.81 \u2013 106.47 (21-mo high)",
       "targetValue": 106.8,
@@ -690,7 +690,6 @@
       "feedType": "Auto \u00b7 2026-12-30",
       "color": "#14b8a6",
       "labels": [
-        "Nov 27",
         "Nov 30",
         "Dec 01",
         "Dec 02",
@@ -711,10 +710,10 @@
         "Dec 23",
         "Dec 24",
         "Dec 28",
-        "Dec 29"
+        "Dec 29",
+        "Dec 30"
       ],
       "series": [
-        104.01,
         104.39,
         104.72,
         104.84,
@@ -735,9 +734,10 @@
         106.37,
         106.06,
         106.4,
-        106.82
+        106.81,
+        106.93
       ],
-      "ytdPct": 8.69
+      "ytdPct": 8.8
     },
     {
       "id": "us10y",
