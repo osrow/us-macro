@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2027-01-01 03:46 UTC",
+  "exportedAt": "2027-01-01 12:43 UTC",
   "macroVariables": [
     {
       "id": "fed_funds",
@@ -502,9 +502,9 @@
       "ticker": "BTC",
       "name": "Bitcoin (BTC / USD)",
       "category": "Crypto",
-      "price": 49226.94,
-      "formattedPrice": "$49,226.94",
-      "changePct": -1.42,
+      "price": 49373.14,
+      "formattedPrice": "$49,373.14",
+      "changePct": 0.1,
       "prevClose": "$47,045.30",
       "range": "2026 Peak: $96,929.33 (Jan 14)",
       "targetValue": 100000,
@@ -520,6 +520,7 @@
         "Dec 28",
         "Dec 29",
         "Dec 30",
+        "Dec 31",
         "Jan 01"
       ],
       "series": [
@@ -528,18 +529,19 @@
         48965.03,
         48033.08,
         49938.2,
-        49226.94
+        49323.19,
+        49373.14
       ],
-      "ytdPct": -1.42
+      "ytdPct": 0.1
     },
     {
       "id": "dxy",
       "ticker": "DXY",
       "name": "US Dollar Index",
       "category": "Macro",
-      "price": 107.45,
-      "formattedPrice": "107.45",
-      "changePct": 0.42,
+      "price": 107.44,
+      "formattedPrice": "107.44",
+      "changePct": 0.41,
       "prevClose": "106.04",
       "range": "Day: 105.81 \u2013 106.47 (21-mo high)",
       "targetValue": 106.8,
@@ -559,7 +561,7 @@
         106.4,
         106.81,
         107.0,
-        107.45
+        107.44
       ],
       "ytdPct": 0.0
     },
