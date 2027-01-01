@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2027-01-01 12:43 UTC",
+  "exportedAt": "2027-01-01 20:50 UTC",
   "macroVariables": [
     {
       "id": "fed_funds",
@@ -12,7 +12,7 @@
       "longerRun": "3.4%",
       "badge": "Restrictive / Hiking",
       "badgeTone": "amber",
-      "releaseDate": "2026-12-31",
+      "releaseDate": "2027-01-01",
       "nextRelease": "Jan 2027 FOMC",
       "cadence": "8\u00d7 / year",
       "sourceLabel": "Federal Reserve / FRED (DFF)",
@@ -502,9 +502,9 @@
       "ticker": "BTC",
       "name": "Bitcoin (BTC / USD)",
       "category": "Crypto",
-      "price": 49373.14,
-      "formattedPrice": "$49,373.14",
-      "changePct": 0.1,
+      "price": 48890.18,
+      "formattedPrice": "$48,890.18",
+      "changePct": -0.88,
       "prevClose": "$47,045.30",
       "range": "2026 Peak: $96,929.33 (Jan 14)",
       "targetValue": 100000,
@@ -530,9 +530,9 @@
         48033.08,
         49938.2,
         49323.19,
-        49373.14
+        48890.18
       ],
-      "ytdPct": 0.1
+      "ytdPct": -0.88
     },
     {
       "id": "dxy",
